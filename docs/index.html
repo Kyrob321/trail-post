@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2b1d12">
+<title>Anaya's Trail Post</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="app">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="scene"></canvas>
+  <canvas id="ov"></canvas>
+  <div id="signs"></div>
+  <div id="edges"></div>
+
+  <header id="top">
+    <div class="plank title">Anaya's Trail Post</div>
+    <button id="compass" class="chip">— · ---°</button>
+    <div id="where" class="where"></div>
+  </header>
+
+  <div id="hint" class="hint"></div>
+
+  <section id="card" class="card hidden" aria-live="polite">
+    <button class="x" id="cClose" aria-label="Close">×</button>
+    <div class="l">
+      <div class="gr">Greetings from</div>
+      <div class="big" id="cBig"></div>
+    </div>
+    <div class="r">
+      <div class="stamp" id="cStamp"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M0 20 L11 4 L16 11 L21 6 L30 20Z" fill="currentColor"/></svg><span id="cStampTxt">NOT YET</span></div>
+      <div class="lines">
+        <div>round trip <b id="cMi"></b></div>
+        <div>climb <b id="cGain"></b></div>
+        <div>from here <b id="cAway"></b></div>
+      </div>
+    </div>
+    <div class="acts">
+      <a id="cDir" target="_blank" rel="noopener">Directions</a>
+      <button id="cSome">☆ Someday</button>
+      <button id="cWalk">✓ Walked it</button>
+    </div>
+  </section>
+
+  <section id="sheet" class="sheet hidden">
+    <div class="sheet-h"><span id="sheetT"></span><button class="x" id="sheetX">×</button></div>
+    <div id="sheetBody"></div>
+  </section>
+
+  <nav id="stamps"></nav>
+
+  <div id="start">
+    <div class="start-in">
+      <div class="plank title big-title">Anaya's<br>Trail Post</div>
+      <p class="tag">Hold me up to the hills.<br>I'll tell you where the trails are.</p>
+      <button id="goLive" class="plank right go">Open the trail post</button>
+      <button id="goDemo" class="link">just look around (no camera)</button>
+      <p class="fine">Uses your camera, compass &amp; location.<br>Nothing leaves your phone.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="hikes.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body></html>

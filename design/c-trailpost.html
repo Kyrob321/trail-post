@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C — Trail Post (routed signs + postcards)</title>
+<style>
+:root{--wood:#5a3a22;--wood-d:#43291a;--cream:#f0e3c4;--rust:#c5652d;--green:#2f4a3a;--ink:#2a1c12}
+*{box-sizing:border-box;margin:0}
+body{background:#000}
+.phone{width:393px;height:852px;position:relative;overflow:hidden;background:url(landscape.svg) center/cover;font-family:"Arial Rounded MT Bold",sans-serif;color:var(--cream)}
+/* routed forest-service plank: brown stained wood, cream letters cut in */
+.plank{position:absolute;background:var(--wood);background-image:repeating-linear-gradient(178deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px),linear-gradient(var(--wood),var(--wood-d));
+  color:var(--cream);text-transform:uppercase;letter-spacing:.06em;font-size:12px;padding:6px 10px 5px;box-shadow:0 2px 0 rgba(0,0,0,.35);text-shadow:0 -1px 0 rgba(0,0,0,.45);white-space:nowrap}
+.plank .n{font-size:15px;margin-left:8px}
+.left{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);padding-left:20px}
+.right{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-right:22px}
+.edgeL{left:0}.edgeR{right:0}
+.post{position:absolute;top:50px;left:50%;transform:translateX(-50%);text-align:center}
+.post .plank{position:relative;font-size:14px;letter-spacing:.14em;padding:8px 16px 7px}
+.post .hd{display:inline-block;margin-top:6px;font-family:"Rockwell";font-size:12px;letter-spacing:.2em;color:var(--ink);background:var(--cream);padding:3px 9px 2px;border-radius:2px}
+.blaze{position:absolute;width:14px;height:14px;transform:rotate(45deg);background:var(--rust);border:2px solid var(--cream);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.blaze.done{background:var(--green)}
+.tag{position:absolute;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.4);white-space:nowrap}
+.tag em{font-style:normal;color:#ffd9a8}
+/* postcard */
+.card{position:absolute;left:16px;right:16px;bottom:92px;height:178px;background:var(--cream);border-radius:3px;box-shadow:0 8px 24px rgba(0,0,0,.45);transform:rotate(-1.6deg);color:var(--ink);display:grid;grid-template-columns:1.25fr 1fr;padding:14px 14px 12px}
+.card .l{border-right:1px solid rgba(42,28,18,.25);padding-right:12px}
+.card .gr{font-family:"Snell Roundhand";font-size:21px;line-height:1;color:var(--rust)}
+.card .big{font-family:"Rockwell";font-weight:800;font-size:44px;line-height:.86;letter-spacing:-.01em;text-transform:uppercase;margin-top:4px;
+  background:linear-gradient(#f2b45f 0%,#d9733a 38%,#a9472a 52%,#3d5a44 53%,#22382c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.card .r{padding-left:12px;position:relative;font-family:"American Typewriter";font-size:11px}
+.stamp{position:absolute;right:0;top:0;width:52px;height:58px;background:var(--green);border:3px solid var(--cream);outline:1px dashed rgba(42,28,18,.5);display:flex;align-items:flex-end;justify-content:center;color:var(--cream);font-family:"Rockwell";font-size:7.5px;letter-spacing:.08em;padding-bottom:5px}
+.stamp svg{position:absolute;top:9px;left:8px}
+.lines{margin-top:62px}
+.lines div{border-bottom:1px solid rgba(42,28,18,.3);padding:5px 0 2px;display:flex;justify-content:space-between}
+.lines b{font-family:"Rockwell";font-size:13px}
+.stamps{position:absolute;left:18px;right:18px;bottom:30px;display:flex;gap:10px;align-items:center}
+.pst{width:46px;height:46px;border-radius:50%;border:2px solid var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Rockwell";font-size:8.5px;letter-spacing:.06em;line-height:1.05;text-transform:uppercase;transform:rotate(var(--r));outline:1px solid rgba(240,227,196,.5);outline-offset:-6px;background:rgba(26,32,28,.5)}
+.pst.off{opacity:.4;border-style:dashed}
+.stamps .more{margin-left:auto;font-family:"American Typewriter";font-size:13px;text-decoration:underline;text-underline-offset:3px}
+</style></head><body>
+<div class="phone">
+  <div class="post">
+    <div class="plank">Anaya's Trail Post</div><br>
+    <span class="hd">ENE · 078°</span>
+  </div>
+
+  <!-- trails behind her, off-screen: the junction boards at the edges -->
+  <div class="plank left edgeL" style="top:196px">Forest Park<span class="n">16</span></div>
+  <div class="plank left edgeL" style="top:230px">Mt Tabor<span class="n">9</span></div>
+  <div class="plank left edgeL" style="top:264px;font-size:11px">Tryon Creek<span class="n">4</span></div>
+  <div class="plank right edgeR" style="top:178px">Silver Falls<span class="n">38</span></div>
+
+  <!-- in view: trail blazes on the horizon -->
+  <div class="blaze done" style="left:111px;top:424px"></div><div class="tag" style="left:56px;top:446px">Powell Butte <em>✓</em></div>
+  <div class="blaze done" style="left:137px;top:310px"></div><div class="tag" style="left:42px;top:296px">Multnomah Falls <em>✓</em></div>
+  <div class="blaze" style="left:150px;top:354px"></div><div class="tag" style="left:60px;top:378px">Latourell Falls</div>
+  <div class="blaze" style="left:189px;top:304px"></div><div class="tag" style="left:208px;top:300px">Larch Mtn <em>✉</em></div>
+  <div class="blaze" style="left:307px;top:226px"></div><div class="tag" style="left:262px;top:248px">Ramona Falls</div>
+  <!-- locked target: a hanging plank under the blaze -->
+  <div class="blaze" style="left:142px;top:330px;width:20px;height:20px;background:#ffb347"></div>
+  <div class="plank" style="left:172px;top:330px;font-size:13px;transform:rotate(-2deg)">Angel's Rest<span class="n">24 mi</span></div>
+
+  <div class="card">
+    <div class="l">
+      <div class="gr">Greetings from</div>
+      <div class="big">Angel's<br>Rest</div>
+    </div>
+    <div class="r">
+      <div class="stamp"><svg width="30" height="20"><path d="M0 20 L11 4 L16 11 L21 6 L30 20Z" fill="#f0e3c4"/></svg>NOT YET</div>
+      <div class="lines">
+        <div>round trip <b>4.8 mi</b></div>
+        <div>climb <b>1,500 ft</b></div>
+        <div>drive <b>41 min</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stamps">
+    <div class="pst" style="--r:-8deg">Views</div>
+    <div class="pst" style="--r:6deg">Water<br>falls</div>
+    <div class="pst" style="--r:-3deg">45 mi<br>or less</div>
+    <div class="pst off" style="--r:9deg">Dog<br>ok</div>
+    <span class="more">more stamps</span>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B — Anaya's Sky (star chart)</title>
+<style>
+@font-face{font-family:"NY";src:url("fonts/NewYork.ttf")}
+@font-face{font-family:"NY";font-style:italic;src:url("fonts/NewYorkItalic.ttf")}
+:root{--cream:#f1e6c8;--gold:#d8b45c;--rose:#eaa3a0;--night:#0b1330}
+*{box-sizing:border-box;margin:0}
+body{background:#000}
+.phone{width:393px;height:852px;position:relative;overflow:hidden;background:url(landscape.svg) center/cover;font-family:"NY",serif;color:var(--cream)}
+/* camera is dusked into a chart: the real view survives only as silhouette */
+.dusk{position:absolute;inset:0;background:linear-gradient(#0b1330 0%,#121c45 55%,#1b2350 70%,#0b1330 100%);mix-blend-mode:multiply;opacity:.93}
+.dusk2{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 62%,rgba(60,70,130,.35),transparent 70%)}
+svg.ov{position:absolute;inset:0}
+.lbl{position:absolute;white-space:nowrap;font-style:italic;font-size:15px;line-height:1.05}
+.lbl small{display:block;font-family:"Avenir Next";font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-top:3px}
+.lbl .gk{font-style:normal;color:var(--gold);margin-right:4px}
+.lbl.dim{opacity:.55}
+.title{position:absolute;top:56px;left:0;right:0;text-align:center}
+.title .a{font-size:11px;letter-spacing:.5em;font-family:"Avenir Next";font-weight:500;opacity:.75}
+.title h1{font-weight:400;font-style:italic;font-size:30px;margin-top:4px;letter-spacing:-.01em}
+.title .c{font-family:"Avenir Next";font-size:10px;letter-spacing:.22em;color:var(--gold);margin-top:6px}
+.entry{position:absolute;left:24px;right:24px;bottom:58px;text-align:center}
+.entry .no{font-family:"Avenir Next";font-size:9.5px;letter-spacing:.3em;color:var(--gold)}
+.entry h2{font-weight:400;font-size:30px;margin:4px 0 8px}
+.entry h2 i{color:var(--gold);font-style:normal;font-size:22px;vertical-align:3px;margin-right:6px}
+.row{display:flex;justify-content:center;gap:0;font-family:"Avenir Next";font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.row span{padding:0 11px;border-left:1px solid rgba(241,230,200,.3)}
+.row span:first-child{border:0}
+.row b{font-family:"NY";font-weight:400;font-size:17px;letter-spacing:0;text-transform:none;display:block;margin-bottom:1px}
+.foot{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-style:italic;font-size:13px;opacity:.7}
+.foot u{text-decoration:none;border-bottom:1px solid var(--gold);color:var(--gold);font-style:normal;font-family:"Avenir Next";font-size:10px;letter-spacing:.2em;margin-left:8px;padding-bottom:1px}
+</style></head><body>
+<div class="phone">
+  <div class="dusk"></div><div class="dusk2"></div>
+  <svg class="ov" viewBox="0 0 393 852">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#f1e6c8" stop-opacity=".5"/><stop offset="1" stop-color="#f1e6c8" stop-opacity="0"/></radialGradient>
+      <symbol id="star" viewBox="-10 -10 20 20"><path d="M0 -10 L1.6 -1.6 L10 0 L1.6 1.6 L0 10 L-1.6 1.6 L-10 0 L-1.6 -1.6Z"/></symbol>
+    </defs>
+    <!-- distance graticule: further trails sit higher in the sky -->
+    <g fill="none" stroke="#f1e6c8" stroke-opacity=".16" stroke-width=".8">
+      <path d="M-40 440 Q196 400 433 440"/>
+      <path d="M-40 360 Q196 316 433 360" stroke-dasharray="1 4"/>
+      <path d="M-40 280 Q196 232 433 280"/>
+      <path d="M-40 200 Q196 148 433 200" stroke-dasharray="1 4"/>
+      <line x1="118" y1="150" x2="118" y2="500" stroke-dasharray="1 5"/>
+      <line x1="196.5" y1="140" x2="196.5" y2="500"/>
+      <line x1="275" y1="150" x2="275" y2="500" stroke-dasharray="1 5"/>
+    </g>
+    <g font-family="Avenir Next" font-size="8.5" letter-spacing="1.5" fill="#f1e6c8" fill-opacity=".45">
+      <text x="10" y="436">10 MI</text><text x="10" y="276">25 MI</text><text x="10" y="196">40 MI</text>
+    </g>
+    <!-- her constellation: hikes already done, joined in gold -->
+    <g stroke="#d8b45c" stroke-width="1" stroke-opacity=".8" fill="none">
+      <path d="M118 432 L157 360 L144 318"/>
+    </g>
+    <!-- stars, sized by how well each trail matches her filters -->
+    <g fill="#f1e6c8">
+      <circle cx="151" cy="340" r="22" fill="url(#glow)"/>
+      <use href="#star" x="139" y="328" width="24" height="24"/>
+      <use href="#star" x="111" y="425" width="14" height="14"/>
+      <use href="#star" x="136" y="310" width="16" height="16"/>
+      <use href="#star" x="150" y="353" width="14" height="14"/>
+      <use href="#star" x="188" y="306" width="16" height="16"/>
+      <use href="#star" x="307" y="227" width="15" height="15"/>
+      <circle cx="360" cy="220" r="2.2" opacity=".6"/>
+      <circle cx="230" cy="250" r="1" opacity=".5"/><circle cx="60" cy="210" r=".8" opacity=".5"/>
+      <circle cx="280" cy="380" r="1" opacity=".4"/><circle cx="40" cy="330" r=".9" opacity=".5"/>
+      <circle cx="330" cy="300" r=".8" opacity=".4"/><circle cx="250" cy="170" r=".9" opacity=".5"/>
+    </g>
+    <!-- a note from Kyle waits at Larch Mountain -->
+    <circle cx="196" cy="314" r="11" fill="none" stroke="#eaa3a0" stroke-width="1" stroke-dasharray="2 2.5"/>
+    <!-- locked target: Angel's Rest -->
+    <circle cx="151" cy="340" r="17" fill="none" stroke="#d8b45c" stroke-width="1"/>
+    <!-- planisphere edge: the horizon becomes a turning dial -->
+    <g transform="translate(196.5 1040)">
+      <circle r="470" fill="#0b1330" stroke="#d8b45c" stroke-width="1"/>
+      <circle r="458" fill="none" stroke="#d8b45c" stroke-opacity=".5" stroke-width=".6"/>
+      <g id="dial" font-family="Avenir Next" font-size="9" letter-spacing="1.5" fill="#d8b45c" text-anchor="middle"></g>
+    </g>
+    <path d="M196.5 562 l-4 8 h8z" fill="#d8b45c"/>
+  </svg>
+
+  <div class="title">
+    <div class="a">THE SKY OF</div>
+    <h1>Anaya</h1>
+    <div class="c">LOOKING EAST-NORTHEAST · 078°</div>
+  </div>
+
+  <div class="lbl" style="left:64px;top:441px"><span class="gk">ε</span>Powell Butte<small>walked · 7 mi</small></div>
+  <div class="lbl" style="left:40px;top:288px"><span class="gk">β</span>Multnomah Falls<small>walked · 27 mi</small></div>
+  <div class="lbl" style="left:172px;top:333px;font-size:17px;color:#fff">Angel's Rest<small>24 mi · 1,500 ft</small></div>
+  <div class="lbl" style="left:76px;top:368px"><span class="gk">δ</span>Latourell Falls<small>walked · 21 mi</small></div>
+  <div class="lbl" style="left:212px;top:290px;color:var(--rose)">Larch Mountain<small>a note is waiting here</small></div>
+  <div class="lbl" style="left:222px;top:206px">Ramona Falls</div>
+  <div class="lbl dim" style="left:310px;top:180px">Mirror Lake</div>
+
+  <div class="entry">
+    <div class="no">CATALOGUE NO. 031 · NOT YET WALKED</div>
+    <h2><i>✦</i>Angel's Rest</h2>
+    <div class="row">
+      <span><b>4.8 mi</b>round trip</span><span><b>1,500 ft</b>climb</span><span><b>41 min</b>away</span>
+    </div>
+  </div>
+  <div class="foot">views &amp; water, within 45 miles<u>CHANGE THE SKY</u></div>
+</div>
+<script>
+const H=78,R=470,g=document.getElementById('dial');
+const names={0:'N',45:'NE',90:'E',135:'SE'};
+for(let d=40;d<=116;d+=2){const a=(d-H)*Math.PI/180,l=d%10?3:7;
+ g.insertAdjacentHTML('beforeend',`<line x1="${Math.sin(a)*R}" y1="${-Math.cos(a)*R}" x2="${Math.sin(a)*(R-l)}" y2="${-Math.cos(a)*(R-l)}" stroke="#d8b45c" stroke-width=".7"/>`);
+ if(d%10==0&&Math.abs(d-H)>3){const r=R-18,x=Math.sin(a)*r,y=-Math.cos(a)*r;g.insertAdjacentHTML('beforeend',`<text x="${x}" y="${y+3}" transform="rotate(${d-H} ${x} ${y})">${d}°</text>`)}}
+[[45,'NORTHEAST'],[90,'EAST']].forEach(([d,t])=>{const a=(d-H)*Math.PI/180,r=R-34,x=Math.sin(a)*r,y=-Math.cos(a)*r;
+ g.insertAdjacentHTML('beforeend',`<text x="${x}" y="${y}" font-family="NY" font-style="italic" font-size="13" letter-spacing="0" fill="#f1e6c8" transform="rotate(${d-H} ${x} ${y})">${t[0]+t.slice(1).toLowerCase()}</text>`)});
+</script>
+</body></html>

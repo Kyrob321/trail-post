@@ -1,0 +1,92 @@
+:root{--wood:#5a3a22;--wood-d:#43291a;--cream:#f0e3c4;--rust:#c5652d;--green:#2f4a3a;--gold:#f2b45f;--ink:#2a1c12;
+  --routed:"Arial Rounded MT Bold","Arial Rounded MT","Nunito",system-ui,sans-serif;
+  --slab:"Rockwell","Rockwell Extra Bold","Roboto Slab",Georgia,serif;
+  --type:"American Typewriter","Courier New",monospace;
+  --script:"Snell Roundhand","Brush Script MT",cursive}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#1c241f;overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;overflow:hidden;font-family:var(--routed);color:var(--cream);user-select:none;-webkit-user-select:none;touch-action:none}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#scene,#ov{position:absolute;inset:0;width:100%;height:100%}
+.live #cam{display:block}.live #scene{display:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* routed forest-service plank */
+.plank{background:var(--wood);background-image:repeating-linear-gradient(178deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px),linear-gradient(var(--wood),var(--wood-d));
+  color:var(--cream);text-transform:uppercase;letter-spacing:.06em;font-size:12px;padding:6px 10px 5px;box-shadow:0 2px 0 rgba(0,0,0,.35);text-shadow:0 -1px 0 rgba(0,0,0,.45);white-space:nowrap}
+.plank .n{font-size:14px;margin-left:7px;opacity:.95}
+.left{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);padding-left:20px}
+.right{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-right:22px}
+
+header#top{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.title{font-size:14px;letter-spacing:.14em;padding:8px 16px 7px}
+.chip{pointer-events:auto;font-family:var(--slab);font-size:12px;letter-spacing:.2em;color:var(--ink);background:var(--cream);padding:3px 10px 2px;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.where{font-family:var(--type);font-size:10.5px;color:var(--cream);text-shadow:0 1px 3px rgba(0,0,0,.8);opacity:.85}
+
+/* trail signs in the sky */
+#signs,#edges{position:absolute;inset:0;pointer-events:none}
+.sign{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform;display:none;cursor:pointer}
+.sign.on{display:block}
+.sign.walked{background:#2f4a3a;background-image:repeating-linear-gradient(178deg,rgba(0,0,0,.1) 0 2px,transparent 2px 7px)}
+.sign.locked{font-size:13.5px;outline:2px solid var(--gold);outline-offset:1px}
+.sign .ck{color:#bfe3b0;margin-left:5px}
+.sign .st{color:var(--gold);margin-left:5px}
+.more{position:absolute;left:0;top:0;pointer-events:auto;font-family:var(--type);font-size:11px;color:var(--ink);background:var(--cream);border-radius:9px;padding:2px 8px;box-shadow:0 1px 3px rgba(0,0,0,.4);display:none;cursor:pointer}
+.more.on{display:block}
+
+/* junction boards for trails off to the side, planted in the ground */
+.edge{position:absolute;pointer-events:auto;font-size:11.5px;cursor:pointer;transition:opacity .2s}
+.edge .nm{display:inline-block;max-width:108px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+.edge.l{left:0}.edge.r{right:0}
+.edge .deg{font-family:var(--type);text-transform:none;font-size:10px;opacity:.75;margin-left:6px}
+.edge.locked{outline:2px solid var(--gold)}
+
+.hint{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 96px);font-family:var(--type);font-size:12px;background:rgba(26,32,28,.65);padding:5px 10px;border-radius:3px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.hint:empty{opacity:0}
+
+/* postcard */
+.card{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);background:var(--cream);border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.5);transform:rotate(-1.4deg);color:var(--ink);display:grid;grid-template-columns:1.3fr 1fr;padding:14px 14px 10px;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.card.hidden{transform:translateY(40px) rotate(4deg);opacity:0;pointer-events:none}
+.card .x{position:absolute;right:4px;top:-34px;width:30px;height:30px;border-radius:50%;background:var(--wood);color:var(--cream);font-size:18px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.card .l{border-right:1px solid rgba(42,28,18,.25);padding-right:12px;min-width:0}
+.gr{font-family:var(--script);font-size:21px;line-height:1;color:var(--rust)}
+.big{font-family:var(--slab);font-weight:800;font-size:42px;line-height:.88;text-transform:uppercase;margin-top:5px;overflow-wrap:normal;word-break:normal;hyphens:none;
+  background:linear-gradient(#f2b45f 0%,#d9733a 38%,#a9472a 52%,#3d5a44 53%,#22382c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.card .r{padding-left:12px;position:relative;font-family:var(--type);font-size:11px}
+.stamp{position:absolute;right:0;top:0;width:54px;height:60px;background:var(--green);color:var(--cream);border:3px solid var(--cream);outline:1px dashed rgba(42,28,18,.5);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-family:var(--slab);font-size:7.5px;letter-spacing:.06em;padding-bottom:5px;gap:4px}
+.stamp.walked{background:var(--rust)}
+.lines{margin-top:64px}
+.lines div{border-bottom:1px solid rgba(42,28,18,.3);padding:5px 0 2px;display:flex;justify-content:space-between;gap:6px}
+.lines b{font-family:var(--slab);font-size:12.5px;white-space:nowrap}
+.acts{grid-column:1/3;display:flex;gap:8px;margin-top:10px;border-top:1px dashed rgba(42,28,18,.35);padding-top:8px}
+.acts>*{flex:1;text-align:center;font-family:var(--type);font-size:12px;color:var(--ink);text-decoration:none;padding:6px 0;border:1.5px solid var(--ink);border-radius:2px}
+.acts .on{background:var(--ink);color:var(--cream)}
+
+/* filters as passport stamps */
+#stamps{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:7px;align-items:center;justify-content:space-between}
+.pst{width:50px;height:50px;border-radius:50%;border:2px solid var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--slab);font-size:8.5px;letter-spacing:.05em;line-height:1.05;text-transform:uppercase;transform:rotate(var(--r));outline:1px solid rgba(240,227,196,.5);outline-offset:-6px;background:rgba(26,32,28,.55);transition:opacity .2s,transform .2s}
+.pst.off{opacity:.38;border-style:dashed}
+.pst:active{transform:rotate(var(--r)) scale(.92)}
+.pst.dist{background:rgba(90,58,34,.8)}
+
+/* list sheet */
+.sheet{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);max-height:52%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.5);padding:10px 14px 12px;font-family:var(--type)}
+.sheet.hidden{display:none}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--slab);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sheet .x{font-size:20px;color:var(--ink)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(42,28,18,.2);font-size:13px;cursor:pointer}
+.row b{font-family:var(--slab)}
+.calib p{font-size:12px;margin:2px 0 8px;line-height:1.35}
+.calib .row{justify-content:flex-start;gap:8px}
+
+/* start */
+#start{position:absolute;inset:0;background:#1c241f url(start-bg.svg) center/cover;display:flex;align-items:center;justify-content:center;z-index:20;transition:opacity .5s}
+#start.gone{opacity:0;pointer-events:none}
+.start-in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:0 24px}
+.big-title{font-size:26px;line-height:1.15;letter-spacing:.1em;padding:14px 26px 12px;white-space:normal}
+.tag{font-family:var(--type);font-size:14px;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.go{font-size:15px;padding:12px 34px 11px 18px}
+.link{font-family:var(--type);font-size:13px;text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.fine{font-family:var(--type);font-size:11px;opacity:.6;line-height:1.5;margin-top:10px}
+.toast{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:var(--cream);color:var(--ink);font-family:var(--type);font-size:13px;padding:10px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.5);max-width:300px;text-align:center;z-index:30;transition:opacity .3s}
+.toast.hidden{opacity:0;pointer-events:none}

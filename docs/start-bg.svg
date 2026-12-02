@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice">
+  <!-- Stand-in for the live camera feed: looking ENE from Milwaukie toward the Gorge, Mt Hood at right -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8ea0"/>
+      <stop offset="0.35" stop-color="#a9b4bb"/>
+      <stop offset="0.52" stop-color="#d9cfc0"/>
+      <stop offset="0.58" stop-color="#e8d5bc"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9ddca" stop-opacity="0"/>
+      <stop offset="1" stop-color="#e9ddca" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/></filter>
+  </defs>
+  <rect width="393" height="852" fill="url(#sky)"/>
+  <!-- clouds -->
+  <g fill="#c7ccd0" opacity=".55" filter="url(#soft)">
+    <ellipse cx="80" cy="190" rx="120" ry="14"/>
+    <ellipse cx="300" cy="250" rx="140" ry="10"/>
+    <ellipse cx="200" cy="330" rx="160" ry="8"/>
+  </g>
+  <!-- Mt Hood -->
+  <path d="M250 492 L318 430 L332 414 L340 409 L349 418 L364 433 L420 492 Z" fill="#9aa5b0"/>
+  <path d="M318 430 L332 414 L340 409 L349 418 L364 433 L352 437 L344 428 L337 440 L328 433 Z" fill="#f2f0ec"/>
+  <!-- far Gorge ridges -->
+  <path d="M0 478 C40 470 70 466 110 470 C150 474 170 462 205 466 C240 470 262 478 300 482 C340 486 370 480 393 484 L393 520 L0 520 Z" fill="#8f9aa2"/>
+  <path d="M0 490 C30 486 60 480 95 484 C130 488 150 494 190 489 C230 484 270 494 310 497 C350 500 375 494 393 497 L393 540 L0 540 Z" fill="#76828a"/>
+  <rect y="440" width="393" height="80" fill="url(#haze)"/>
+  <!-- mid ridge -->
+  <path d="M0 512 C50 503 90 508 140 514 C190 520 230 506 280 510 C330 514 360 520 393 516 L393 600 L0 600 Z" fill="#4c5a55"/>
+  <!-- foreground fir line -->
+  <g fill="#27322c">
+    <path d="M0 560 L0 852 L393 852 L393 548 C360 552 320 556 280 552 C230 548 200 560 150 556 C100 552 50 548 0 560 Z"/>
+    <path d="M14 560 l9 -46 l9 46z M30 562 l7 -34 l7 34z M58 556 l11 -58 l11 58z M85 558 l6 -30 l6 30z M250 552 l8 -38 l8 38z M268 553 l11 -62 l11 62z M292 552 l7 -36 l7 36z M352 550 l10 -54 l10 54z M372 550 l8 -40 l8 40z"/>
+  </g>
+  <path d="M0 640 C80 630 160 636 240 628 C300 622 350 630 393 626 L393 852 L0 852 Z" fill="#1c241f"/>
+  <rect width="393" height="852" filter="url(#grain)"/>
+</svg>
