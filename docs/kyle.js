@@ -9,5 +9,5 @@ window.KYLE_PRESET = {
   diffs: ['Easy', 'Moderate'],
   steeps: ['Rolling', 'Steep'],
   maxRt: 6,
-  maxDist: 40,   // "not too far of a drive": about an hour
+  maxDist: 25,   // "not too far of a drive": about 40 minutes
 };
