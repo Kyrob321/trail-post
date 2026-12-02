@@ -1,0 +1,194 @@
+// Bottom nav, filter drawer, and the Trails / Kyle's Picks / Logbook / detail pages.
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const { store, picks } = TP;
+const HIKES = window.HIKES, AREAS = window.AREAS;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TAGS = { view: 'Views', water: 'Falls & rivers', lake: 'Lakes', summit: 'Summits', forest: 'Forest', coast: 'Coast', flowers: 'Wildflowers' };
+const rotFor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 9) - 4) * 0.9; };
+const mi = n => (n % 1 ? n.toFixed(1) : String(n));
+
+// ---------- navigation ----------
+function show(v) {
+  if (v === 'filters') return openDrawer();
+  TP.view = v;
+  $$('#nav .nb').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  for (const id of ['trails', 'picks', 'log']) $('#v-' + id).classList.toggle('hidden', v !== id);
+  $('#detail').classList.add('hidden');
+  $('#app').dataset.view = v;
+  if (v === 'trails') renderTrails();
+  if (v === 'picks') renderPicks();
+  if (v === 'log') renderLog();
+}
+$$('#nav .nb').forEach(b => b.onclick = () => show(b.dataset.v));
+TP.show = show;
+
+function badge() { const n = TP.activeCount(); $('#fBadge').textContent = n || ''; }
+
+// ---------- filter drawer ----------
+function openDrawer() { renderDrawer(); $('#drawer').classList.add('open'); $('#scrim').classList.remove('hidden'); }
+function closeDrawer() { $('#drawer').classList.remove('open'); $('#scrim').classList.add('hidden'); }
+$('#scrim').onclick = closeDrawer; $('#drawerX').onclick = closeDrawer; $('#fShow').onclick = closeDrawer;
+$('#fReset').onclick = () => { store.filters = Object.assign({}, TP.DEF, { cats: [], diffs: [], areas: [] }); TP.changed(); };
+
+function renderDrawer() {
+  const f = store.filters;
+  const multi = (g, val, label) => `<button class="tagc${f[g].includes(val) ? ' on' : ''}" data-g="${g}" data-val="${val}">${label}</button>`;
+  const one = (k, val, label) => `<button class="tagc${f[k] === val ? ' on' : ''}" data-k="${k}" data-val="${val}">${label}</button>`;
+  const tog = (k, label, sub) => `<button class="tog${f[k] ? ' on' : ''}" data-t="${k}"><span class="box"></span><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+  $('#drawerBody').innerHTML = `
+    <section class="kyle">${tog('picksOnly', "Only Kyle's Picks", 'his favorites, marked ♥')}</section>
+    <section><h4>What's out there</h4><div class="chips">${Object.entries(TAGS).map(([k, l]) => multi('cats', k, l)).join('')}</div>
+      <p class="sub">Pick any. Nothing picked means everything.</p></section>
+    <section><h4>How hard</h4><div class="chips">${['Easy', 'Moderate', 'Hard'].map(d => multi('diffs', d, d)).join('')}</div></section>
+    <section><h4>Round trip</h4><div class="chips">${[[3, 'Under 3 mi'], [6, 'Under 6'], [10, 'Under 10'], [16, 'Any length']].map(([v, l]) => one('maxRt', v, l)).join('')}</div></section>
+    <section><h4>Climbing</h4><div class="chips">${[[500, 'Under 500 ft'], [1500, 'Under 1,500'], [3000, 'Under 3,000'], [5000, 'Any']].map(([v, l]) => one('maxGain', v, l)).join('')}</div></section>
+    <section><h4>How far away</h4><div class="chips">${[[10, '10 mi'], [25, '25 mi'], [50, '50 mi'], [100, '100 mi'], [9999, 'Anywhere']].map(([v, l]) => one('maxDist', v, l)).join('')}</div></section>
+    <section><h4>Where</h4><div class="chips">${AREAS.map((a, i) => multi('areas', i, a)).join('')}</div></section>
+    <section><h4>Extras</h4>
+      ${tog('inSeason', 'Good this time of year', 'skips trails that are usually snowed in')}
+      ${tog('noPass', 'No parking pass needed')}
+      ${tog('hideWalked', "Hide ones we've walked")}
+    </section>`;
+  const n = HIKES.filter(h => TP.passes(h)).length;
+  $('#fShow').textContent = `Show ${n} trail${n === 1 ? '' : 's'}`;
+}
+$('#drawerBody').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const f = store.filters;
+  if (b.dataset.g) {
+    const g = b.dataset.g, v = g === 'areas' ? +b.dataset.val : b.dataset.val;
+    f[g] = f[g].includes(v) ? f[g].filter(x => x !== v) : [...f[g], v];
+  } else if (b.dataset.k) f[b.dataset.k] = +b.dataset.val;
+  else if (b.dataset.t) f[b.dataset.t] = !f[b.dataset.t];
+  TP.changed();
+});
+
+// ---------- Trails ----------
+let sort = 'near', query = '';
+const SORTS = [['near', 'Nearest'], ['short', 'Shortest'], ['easy', 'Easiest'], ['az', 'A–Z']];
+const score = h => h.rt + h.gain / 600;
+const SORTFN = { near: (a, b) => a.mi - b.mi, short: (a, b) => a.rt - b.rt, easy: (a, b) => score(a) - score(b), az: (a, b) => a.name.localeCompare(b.name) };
+function renderSorts() {
+  $('#sorts').innerHTML = SORTS.map(([k, l]) => `<button class="sortc${k === sort ? ' on' : ''}" data-s="${k}">${l}</button>`).join('');
+}
+$('#sorts').onclick = e => { const b = e.target.closest('button'); if (b) { sort = b.dataset.s; renderTrails(); } };
+$('#search').oninput = e => { query = e.target.value.trim().toLowerCase(); renderTrails(); };
+
+function row(h) {
+  const w = store.walked[h.id], s = store.someday[h.id];
+  return `<button class="trow" data-id="${h.id}">
+    <i class="bl${w ? ' w' : s ? ' s' : ''}"></i>
+    <span class="tn">${esc(h.name)}${picks.has(h.id) ? '<b class="kp">♥</b>' : ''}</span>
+    <span class="tm">${mi(h.rt)} mi · ${h.gain.toLocaleString()} ft · ${TP.diff(h)}${h.pass ? ' · pass' : ''}</span>
+    <span class="ta">${TP.away(h)}<small>mi ${TP.dirName(h.brg)}</small></span>
+  </button>`;
+}
+function renderTrails() {
+  renderSorts();
+  const list = HIKES.filter(h => TP.passes(h))
+    .filter(h => !query || `${h.name} ${h.blurb} ${AREAS[h.area]} ${h.tags.join(' ')}`.toLowerCase().includes(query))
+    .sort(SORTFN[sort]);
+  const n = TP.activeCount();
+  $('#trailsSub').innerHTML = `${list.length} of ${HIKES.length} trails` + (n ? ` · <button class="lnk" id="tf">${n} filter${n > 1 ? 's' : ''} on</button>` : '');
+  if ($('#tf')) $('#tf').onclick = openDrawer;
+  let html = '';
+  if (!list.length) html = `<p class="empty">No trails match. Try loosening the filters.</p>`;
+  else if (sort === 'az') html = list.map(row).join('');
+  else {
+    // group by area, areas ordered by their first (best) trail
+    const groups = new Map();
+    for (const h of list) { if (!groups.has(h.area)) groups.set(h.area, []); groups.get(h.area).push(h); }
+    for (const [a, hs] of groups) html += `<h3 class="area"><span>${AREAS[a]}</span><em>${hs.length}</em></h3>` + hs.map(row).join('');
+  }
+  $('#trailList').innerHTML = html;
+}
+$('#trailList').onclick = e => { const r = e.target.closest('.trow'); if (r) openDetail(TP.byId.get(r.dataset.id)); };
+
+// ---------- Kyle's Picks ----------
+function renderPicks() {
+  const list = [...picks.values()].map(p => ({ p, h: TP.byId.get(p.id) })).filter(x => x.h);
+  $('#pickList').innerHTML = list.length ? list.map(({ p, h }, i) => `
+    <button class="pcard" data-id="${h.id}" style="--r:${i % 2 ? 1.6 : -1.4}deg">
+      <span class="pg">Greetings from</span>
+      <span class="pn">${esc(h.name)}</span>
+      <span class="pnote">${esc(p.note)}</span>
+      <span class="pm">${mi(h.rt)} mi · ${h.gain.toLocaleString()} ft · ${TP.away(h)} mi away${store.walked[h.id] ? ' · <b>walked ✓</b>' : ''}</span>
+    </button>`).join('') : `<p class="empty">Kyle hasn't picked any yet.</p>`;
+}
+$('#pickList').onclick = e => { const c = e.target.closest('.pcard'); if (c) openDetail(TP.byId.get(c.dataset.id)); };
+
+// ---------- Logbook ----------
+function renderLog() {
+  const walked = Object.entries(store.walked).map(([id, d]) => ({ h: TP.byId.get(id), d })).filter(x => x.h);
+  const someday = Object.keys(store.someday).map(id => TP.byId.get(id)).filter(h => h && !store.walked[h.id]);
+  const miles = walked.reduce((a, x) => a + x.h.rt, 0), feet = walked.reduce((a, x) => a + x.h.gain, 0);
+  $('#logSub').textContent = `${walked.length} of ${HIKES.length} trails · ${Math.round(miles)} miles · ${feet.toLocaleString()} ft climbed`;
+  $('#logBody').innerHTML = `
+    <h3 class="area"><span>Stamps</span><em>${walked.length}</em></h3>
+    ${walked.length ? `<div class="stampgrid">${walked.map(({ h, d }) => `
+      <button class="lstamp" data-id="${h.id}" style="--r:${rotFor(h.id)}deg"><span class="sn">${esc(h.name)}</span><span class="sd">${esc(d)}</span></button>`).join('')}</div>`
+      : `<p class="empty">No stamps yet. Tap “Walked it” on a trail's postcard to stamp it here.</p>`}
+    <h3 class="area"><span>Someday</span><em>${someday.length}</em></h3>
+    ${someday.length ? someday.map(row).join('') : `<p class="empty">Tap “Someday” on any trail to save it for later.</p>`}`;
+}
+$('#logBody').onclick = e => { const r = e.target.closest('[data-id]'); if (r) openDetail(TP.byId.get(r.dataset.id)); };
+
+// ---------- trail detail ----------
+let detailH = null;
+function openDetail(h) {
+  detailH = h;
+  const p = picks.get(h.id), w = store.walked[h.id], s = store.someday[h.id];
+  const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('#detail').innerHTML = `
+    <button class="back" id="dBack">‹ back</button>
+    <div class="dcard" style="--r:${rotFor(h.id) / 3}deg">
+      <div class="gr">Greetings from</div>
+      <div class="big dbig">${esc(h.name)}</div>
+      <div class="stamp${w ? ' walked' : ''}"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M0 20 L11 4 L16 11 L21 6 L30 20Z" fill="currentColor"/></svg><span>${w ? 'WALKED ' + esc(w) : s ? 'SOMEDAY' : 'NOT YET'}</span></div>
+    </div>
+    <div class="dbody">
+      <p class="blurb">${esc(h.blurb)}</p>
+      ${p ? `<div class="knote"><span>Kyle says</span>${esc(p.note)}</div>` : ''}
+      <dl class="stats">
+        ${stat('Round trip', mi(h.rt) + ' mi')}${stat('Climb', h.gain.toLocaleString() + ' ft')}${stat('Difficulty', TP.diff(h))}
+        ${stat('From you', `${TP.away(h)} mi ${TP.dirName(h.brg)}`)}${stat('Drive', TP.drive(h))}${stat('Season', TP.season(h))}
+        ${stat('High point', h.elev.toLocaleString() + ' ft')}${stat('Area', AREAS[h.area])}${stat('Parking', h.pass ? esc(h.pass) : 'No pass known')}
+      </dl>
+      <div class="chips">${h.tags.map(t => `<span class="tagc on static">${TAGS[t]}</span>`).join('')}</div>
+      <button id="dLook" class="plank right look">Point me there</button>
+      <div class="acts">
+        <a href="https://maps.apple.com/?q=${encodeURIComponent(h.name)}&ll=${h.lat},${h.lon}" target="_blank" rel="noopener">Directions</a>
+        <button id="dSome" class="${s ? 'on' : ''}">${s ? '★' : '☆'} Someday</button>
+        <button id="dWalk" class="${w ? 'on' : ''}">✓ Walked it</button>
+      </div>
+      <p class="fine2">Distances and climbs are typical for the usual route. Check trail conditions and closures before you go.</p>
+    </div>`;
+  const big = $('#detail .dbig'); let fs = 46; big.style.fontSize = fs + 'px';
+  while (fs > 22 && big.scrollWidth > big.clientWidth) { fs -= 2; big.style.fontSize = fs + 'px'; }
+  $('#detail').classList.remove('hidden'); $('#detail').scrollTop = 0;
+  $('#dBack').onclick = () => $('#detail').classList.add('hidden');
+  $('#dLook').onclick = () => { show('camera'); TP.lock(h); };
+  $('#dSome').onclick = () => { if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now(); TP.changed(); };
+  $('#dWalk').onclick = () => {
+    if (store.walked[h.id]) delete store.walked[h.id];
+    else store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
+    TP.changed();
+  };
+}
+TP.openDetail = openDetail;
+
+// re-render whatever is open when anything changes
+TP.onChange(() => {
+  badge();
+  if ($('#drawer').classList.contains('open')) renderDrawer();
+  if (TP.view === 'trails') renderTrails();
+  if (TP.view === 'picks') renderPicks();
+  if (TP.view === 'log') renderLog();
+  if (detailH && !$('#detail').classList.contains('hidden')) { const y = $('#detail').scrollTop; openDetail(detailH); $('#detail').scrollTop = y; }
+});
+badge();
+const q = new URLSearchParams(location.search);
+if (q.has('tab')) show(q.get('tab'));
+})();

@@ -9,10 +9,8 @@ const COMPASS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW',
 const dirName = b => COMPASS[Math.round(((b % 360) + 360) % 360 / 22.5) % 16];
 
 // ---------- saved state ----------
-const store = Object.assign({ walked: {}, someday: {}, calib: 0,
-  filters: { cats: ['view', 'water', 'lake', 'summit', 'forest'], max: 50 } },
-  JSON.parse(localStorage.getItem('anaya-trails') || '{}'));
-const save = () => localStorage.setItem('anaya-trails', JSON.stringify(store));
+const store = TP.store, save = TP.save;
+const navH = () => ($('#nav') ? $('#nav').offsetHeight : 0);
 
 // ---------- view state ----------
 const st = {
@@ -103,30 +101,7 @@ function updateWhere() {
   $('#where').textContent = st.gps ? `from where you're standing` : `from ${HOME.name} · ${st.mode === 'demo' ? 'drag to look around' : 'waiting for location'}`;
 }
 
-// ---------- filters ----------
-const CATS = [['view', 'Views'], ['water', 'Falls &<br>rivers'], ['lake', 'Lakes'], ['summit', 'Summits'], ['forest', 'Forest']];
-const DISTS = [10, 25, 50, 100, 250];
-const passes = h => h.mi <= store.filters.max && h.tags.some(t => store.filters.cats.includes(t));
-function buildStamps() {
-  const nav = $('#stamps'); nav.innerHTML = '';
-  const rots = [-8, 6, -3, 9, -5, 4];
-  CATS.forEach(([k, label], i) => {
-    const b = document.createElement('button');
-    b.className = 'pst' + (store.filters.cats.includes(k) ? '' : ' off');
-    b.style.setProperty('--r', rots[i] + 'deg'); b.innerHTML = label;
-    b.onclick = () => {
-      const c = store.filters.cats;
-      store.filters.cats = c.includes(k) ? c.filter(x => x !== k) : [...c, k];
-      save(); buildStamps();
-    };
-    nav.appendChild(b);
-  });
-  const d = document.createElement('button');
-  d.className = 'pst dist'; d.style.setProperty('--r', '4deg');
-  d.innerHTML = `${store.filters.max}<br>mi or<br>less`;
-  d.onclick = () => { const i = DISTS.indexOf(store.filters.max); store.filters.max = DISTS[(i + 1) % DISTS.length]; save(); buildStamps(); };
-  nav.appendChild(d);
-}
+const passes = h => TP.passes(h);
 
 // ---------- signs (DOM, pooled) ----------
 const signsEl = $('#signs'), edgesEl = $('#edges');
@@ -139,7 +114,8 @@ function makeSign(h) {
   return el;
 }
 function signHTML(h) {
-  const mark = store.walked[h.id] ? '<span class="ck">✓</span>' : store.someday[h.id] ? '<span class="st">☆</span>' : '';
+  const mark = (store.walked[h.id] ? '<span class="ck">✓</span>' : store.someday[h.id] ? '<span class="st">☆</span>' : '')
+    + (TP.picks.has(h.id) ? '<span class="kp">♥</span>' : '');
   return `${h.name}<span class="n">${h.mi < 10 ? h.mi.toFixed(1) : Math.round(h.mi)}</span>${mark}`;
 }
 function measureSigns() {
@@ -166,7 +142,7 @@ function layout() {
   const { W, H } = st;
   const hz = H / 2 + st.f * Math.tan(st.pitch * D2R);           // horizon line on screen
   const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0) + 128;
-  const uiTop = $('#card').classList.contains('hidden') ? st.H - 96 : $('#card').getBoundingClientRect().top - 40;
+  const uiTop = $('#card').classList.contains('hidden') ? st.H - navH() - 16 : $('#card').getBoundingClientRect().top - 40;
   const base = clamp(hz - 62, top, uiTop - LANE);                // top edge of the lowest lane
   const nL = Math.max(1, Math.floor((base - top) / LANE) + 1);
 
@@ -197,7 +173,7 @@ function layout() {
   function pri(v) {
     if (v.h === st.locked) return -1e9;
     const L = prev.get(v.h.id);
-    return L != null ? L * 1e4 + Math.abs(v.d) : 1e7 + Math.abs(v.d) * 100 + v.h.mi;
+    return L != null ? L * 1e4 + Math.abs(v.d) : 1e7 + Math.abs(v.d) * 40 + v.h.mi * 4;
   }
   const next = new Map();
   for (const v of order) {
@@ -296,7 +272,7 @@ function edges(left, right, hz, uiTop) {
   };
   const L = pick(left), R = pick(right);
   const cardOpen = !$('#card').classList.contains('hidden');
-  const bottom = st.H - 104, topY = Math.max(hz + 28, bottom - 3 * 36);
+  const bottom = st.H - navH() - 22, topY = Math.max(hz + 28, bottom - 3 * 36);
   const key = [cardOpen, Math.round(topY / 4), ...L.map(v => v.h.id + Math.round(v.d / 5)), '|', ...R.map(v => v.h.id + Math.round(v.d / 5)), st.locked && st.locked.id].join();
   if (key === edgeKey) return; edgeKey = key;
   edgesEl.innerHTML = '';
@@ -345,12 +321,12 @@ $('#cWalk').onclick = () => {
   const h = st.locked; if (!h) return;
   if (store.walked[h.id]) delete store.walked[h.id];
   else store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
-  save(); paintCardState(); measureSigns();
+  TP.changed(); paintCardState();
 };
 $('#cSome').onclick = () => {
   const h = st.locked; if (!h) return;
   if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now();
-  save(); paintCardState(); measureSigns();
+  TP.changed(); paintCardState();
 };
 
 // ---------- list sheet (crowded spots, calibration) ----------
@@ -416,8 +392,10 @@ function frame() {
   const k = st.mode === 'live' ? 0.22 : 0.3;
   st.heading = (st.heading + wrap(st.tH - st.heading) * k + 360) % 360;
   st.pitch += (st.tP - st.pitch) * k;
-  if (st.mode === 'demo') { sctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); Scene.draw(sctx, st, peaks); }
-  layout();
+  if (TP.view === 'camera') {
+    if (st.mode === 'demo') { sctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); Scene.draw(sctx, st, peaks); }
+    layout();
+  }
   $('#compass').textContent = `${dirName(st.heading)} · ${String(Math.round(st.heading) % 360).padStart(3, '0')}°`;
   requestAnimationFrame(frame);
 }
@@ -427,7 +405,7 @@ async function begin(mode) {
   st.mode = mode;
   $('#app').classList.toggle('live', mode === 'live');
   $('#start').classList.add('gone');
-  resize(); geoAll(); buildStamps(); updateWhere();
+  resize(); geoAll(); updateWhere();
   requestAnimationFrame(frame);
 }
 $('#goDemo').onclick = () => begin('demo');
@@ -448,6 +426,14 @@ $('#goLive').onclick = async () => {
     begin('demo');
   }
 };
+$('#cMore').onclick = () => st.locked && TP.openDetail(st.locked);
+$('#cBig').onclick = () => st.locked && TP.openDetail(st.locked);
+// shared with the tabs
+TP.view = 'camera';
+Object.assign(TP, { st, lock, geoAll, dirName, wrap,
+  closeCard: () => { st.locked = null; $('#card').classList.add('hidden'); edgeKey = ''; } });
+TP.onChange(() => { measureSigns(); paintCardState(); edgeKey = ''; });
+resize(); geoAll();
 // dev shortcut: ?demo skips the start screen, ?h=78 sets the heading
 const q = new URLSearchParams(location.search);
 if (q.has('h')) st.tH = st.heading = +q.get('h');

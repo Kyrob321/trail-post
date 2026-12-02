@@ -1,0 +1,2083 @@
+{
+ "elk-rock": {
+  "ok": true,
+  "ours": [
+   45.444,
+   -122.6485,
+   40
+  ],
+  "best": {
+   "name": "Elk Rock Island",
+   "lat": 45.4359072,
+   "lon": -122.6484555,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 900
+  },
+  "others": []
+ },
+ "tryon": {
+  "ok": true,
+  "ours": [
+   45.4416,
+   -122.676,
+   250
+  ],
+  "best": {
+   "name": "Tryon Creek",
+   "lat": 45.4428663,
+   "lon": -122.6821126,
+   "prio": 3,
+   "kind": "waterway=stream",
+   "d": 497
+  },
+  "others": []
+ },
+ "talbert": {
+  "ok": true,
+  "ours": [
+   45.4322,
+   -122.5487,
+   750
+  ],
+  "best": {
+   "name": "Mount Talbert",
+   "lat": 45.4269302,
+   "lon": -122.5527745,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 667
+  },
+  "others": []
+ },
+ "scouters": {
+  "ok": true,
+  "ours": [
+   45.447,
+   -122.517,
+   900
+  ],
+  "best": {
+   "name": "Scouters Mountain",
+   "lat": 45.4453984,
+   "lon": -122.5081458,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 713
+  },
+  "others": []
+ },
+ "powell": {
+  "ok": true,
+  "ours": [
+   45.4896,
+   -122.5003,
+   630
+  ],
+  "best": {
+   "name": "Powell Butte",
+   "lat": 45.4870645,
+   "lon": -122.5039797,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 402
+  },
+  "others": []
+ },
+ "tabor": {
+  "ok": true,
+  "ours": [
+   45.5118,
+   -122.5937,
+   636
+  ],
+  "best": {
+   "name": "Mount Tabor",
+   "lat": 45.5123154,
+   "lon": -122.5927534,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 93
+  },
+  "others": [
+   {
+    "name": "Mount Tabor",
+    "lat": 45.5157194,
+    "lon": -122.5996572,
+    "prio": 2,
+    "kind": "boundary=administrative",
+    "d": 637
+   }
+  ]
+ },
+ "oaks": {
+  "ok": true,
+  "ours": [
+   45.472,
+   -122.656,
+   50
+  ],
+  "best": {
+   "name": "Oaks Bottom Public House",
+   "lat": 45.4738579,
+   "lon": -122.6494239,
+   "prio": 1,
+   "kind": "amenity=pub",
+   "d": 553
+  },
+  "others": [
+   {
+    "name": "Oaks Bottom Trail Head",
+    "lat": 45.48573,
+    "lon": -122.6500048,
+    "prio": 1,
+    "kind": "amenity=parking",
+    "d": 1597
+   },
+   {
+    "name": "Oaks Bottom Wildlife Refuge",
+    "lat": 45.4771167,
+    "lon": -122.6554507,
+    "prio": 2,
+    "kind": "leisure=nature_reserve",
+    "d": 571
+   }
+  ]
+ },
+ "council": {
+  "ok": true,
+  "ours": [
+   45.4985,
+   -122.708,
+   1073
+  ],
+  "best": {
+   "name": "Council Crest",
+   "lat": 45.4987136,
+   "lon": -122.708093,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 25
+  },
+  "others": []
+ },
+ "hoyt": {
+  "ok": true,
+  "ours": [
+   45.516,
+   -122.715,
+   800
+  ],
+  "best": {
+   "name": "Hoyt Arboretum",
+   "lat": 45.5158023,
+   "lon": -122.7164504,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 115
+  },
+  "others": []
+ },
+ "pittock": {
+  "ok": true,
+  "ours": [
+   45.5253,
+   -122.7163,
+   940
+  ],
+  "best": {
+   "name": "Pittock Mansion",
+   "lat": 45.5251956,
+   "lon": -122.7162395,
+   "prio": 1,
+   "kind": "historic=manor",
+   "d": 13
+  },
+  "others": [
+   {
+    "name": "Pittock Mansion",
+    "lat": 45.5252586,
+    "lon": -122.7163953,
+    "prio": 3,
+    "kind": "shop=ticket",
+    "d": 9
+   }
+  ]
+ },
+ "maple": {
+  "ok": true,
+  "ours": [
+   45.573,
+   -122.772,
+   600
+  ],
+  "best": {
+   "name": "Maple Trail",
+   "lat": 45.5695102,
+   "lon": -122.7642061,
+   "prio": 3,
+   "kind": "highway=path",
+   "d": 720
+  },
+  "others": [
+   {
+    "name": "Maple Trail",
+    "lat": 45.567683,
+    "lon": -122.760838,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 1051
+   },
+   {
+    "name": "Maple Trail",
+    "lat": 45.513616,
+    "lon": -122.7163229,
+    "prio": 3,
+    "kind": "highway=footway",
+    "d": 7900
+   },
+   {
+    "name": "Maple Trail",
+    "lat": 45.5117844,
+    "lon": -122.7124793,
+    "prio": 3,
+    "kind": "highway=footway",
+    "d": 8235
+   }
+  ]
+ },
+ "leif": {
+  "ok": true,
+  "ours": [
+   45.539,
+   -122.73,
+   500
+  ],
+  "best": {
+   "name": "Northwest Leif Erikson Drive",
+   "lat": 45.5494724,
+   "lon": -122.7339076,
+   "prio": 3,
+   "kind": "highway=path",
+   "d": 1204
+  },
+  "others": [
+   {
+    "name": "Northwest Leif Erikson Drive",
+    "lat": 45.558029,
+    "lon": -122.7574381,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 3007
+   },
+   {
+    "name": "Northwest Leif Erikson Drive",
+    "lat": 45.5691999,
+    "lon": -122.7724937,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 4714
+   },
+   {
+    "name": "Northwest Leif Erikson Drive",
+    "lat": 45.5863242,
+    "lon": -122.7873496,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 6901
+   }
+  ]
+ },
+ "cooper": {
+  "ok": true,
+  "ours": [
+   45.46,
+   -122.86,
+   700
+  ],
+  "best": {
+   "name": "Cooper Mountain",
+   "lat": 45.4524131,
+   "lon": -122.863807,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 894
+  },
+  "others": [
+   {
+    "name": "Cooper Mountain",
+    "lat": 45.4527388,
+    "lon": -122.8684203,
+    "prio": 2,
+    "kind": "place=suburb",
+    "d": 1041
+   }
+  ]
+ },
+ "thnp": {
+  "ok": true,
+  "ours": [
+   45.501,
+   -122.837,
+   200
+  ],
+  "best": {
+   "name": "Tualatin Hills Nature Park",
+   "lat": 45.4997463,
+   "lon": -122.844888,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 630
+  },
+  "others": []
+ },
+ "tnwr": {
+  "ok": true,
+  "ours": [
+   45.3893,
+   -122.8228,
+   120
+  ],
+  "best": {
+   "name": "Tualatin River National Wildlife Refuge",
+   "lat": 45.3837496,
+   "lon": -122.8408007,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 1535
+  },
+  "others": []
+ },
+ "graham": {
+  "ok": true,
+  "ours": [
+   45.301,
+   -122.799,
+   200
+  ],
+  "best": {
+   "name": "Graham Oaks Nature Park",
+   "lat": 45.3007163,
+   "lon": -122.8034261,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 348
+  },
+  "others": []
+ },
+ "marysyoung": {
+  "ok": true,
+  "ours": [
+   45.38,
+   -122.638,
+   100
+  ],
+  "best": {
+   "name": "Mary S. Young Park",
+   "lat": 45.3830146,
+   "lon": -122.6313236,
+   "prio": 2,
+   "kind": "leisure=park",
+   "d": 620
+  },
+  "others": []
+ },
+ "camassia": {
+  "ok": true,
+  "ours": [
+   45.351,
+   -122.628,
+   250
+  ],
+  "best": {
+   "name": "Camassia Natural Area",
+   "lat": 45.3606956,
+   "lon": -122.6177143,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 1345
+  },
+  "others": [
+   {
+    "name": "Camassia Natural Area",
+    "lat": 45.3594065,
+    "lon": -122.6183848,
+    "prio": 3,
+    "kind": "information=board",
+    "d": 1199
+   }
+  ]
+ },
+ "smithbybee": {
+  "ok": true,
+  "ours": [
+   45.617,
+   -122.733,
+   20
+  ],
+  "best": {
+   "name": "Smith and Bybee Wetlands Natural Area",
+   "lat": 45.6197677,
+   "lon": -122.7450177,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 984
+  },
+  "others": [
+   {
+    "name": "Smith and Bybee Wetlands Natural Area",
+    "lat": 45.6165906,
+    "lon": -122.7688974,
+    "prio": 2,
+    "kind": "leisure=nature_reserve",
+    "d": 2792
+   }
+  ]
+ },
+ "sandydelta": {
+  "ok": true,
+  "ours": [
+   45.545,
+   -122.388,
+   30
+  ],
+  "best": {
+   "name": "Sandy River Delta parking",
+   "lat": 45.546045,
+   "lon": -122.374003,
+   "prio": 1,
+   "kind": "amenity=parking",
+   "d": 1096
+  },
+  "others": [
+   {
+    "name": "Sandy River Delta Recreation Area",
+    "lat": 45.5499478,
+    "lon": -122.367189,
+    "prio": 2,
+    "kind": "boundary=national_park",
+    "d": 1711
+   },
+   {
+    "name": "Confluence Trail",
+    "lat": 45.5517663,
+    "lon": -122.3657078,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 1892
+   }
+  ]
+ },
+ "oxbow": {
+  "ok": true,
+  "ours": [
+   45.4975,
+   -122.2915,
+   300
+  ],
+  "best": {
+   "name": "Oxbow Regional Park",
+   "lat": 45.4952876,
+   "lon": -122.2914108,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 246
+  },
+  "others": []
+ },
+ "mciver": {
+  "ok": true,
+  "ours": [
+   45.297,
+   -122.37,
+   400
+  ],
+  "best": {
+   "name": "Milo McIver State Park",
+   "lat": 45.2999545,
+   "lon": -122.3739934,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 453
+  },
+  "others": []
+ },
+ "champoeg": {
+  "ok": true,
+  "ours": [
+   45.25,
+   -122.896,
+   150
+  ],
+  "best": {
+   "name": "Champoeg",
+   "lat": 45.2487527,
+   "lon": -122.897895,
+   "prio": 2,
+   "kind": "place=locality",
+   "d": 203
+  },
+  "others": []
+ },
+ "warrior": {
+  "ok": true,
+  "ours": [
+   45.849,
+   -122.788,
+   20
+  ],
+  "best": {
+   "name": "Warrior Rock Lighthouse",
+   "lat": 45.8486027,
+   "lon": -122.78841,
+   "prio": 1,
+   "kind": "man_made=lighthouse",
+   "d": 54
+  },
+  "others": [
+   {
+    "name": "Warrior Rock Range",
+    "lat": 45.8382007,
+    "lon": -122.788883,
+    "prio": 3,
+    "kind": "waterway=fairway",
+    "d": 1203
+   },
+   {
+    "name": "Warrior Rock Lighthouse Trail",
+    "lat": 45.8325342,
+    "lon": -122.7976008,
+    "prio": 3,
+    "kind": "highway=footway",
+    "d": 1976
+   },
+   {
+    "name": "Warrior Rock Lighthouse Trail",
+    "lat": 45.812198,
+    "lon": -122.7997082,
+    "prio": 3,
+    "kind": "highway=footway",
+    "d": 4192
+   }
+  ]
+ },
+ "hagg": {
+  "ok": true,
+  "ours": [
+   45.475,
+   -123.228,
+   300
+  ],
+  "best": {
+   "name": "Henry Hagg Lake",
+   "lat": 45.4865031,
+   "lon": -123.2207782,
+   "prio": 3,
+   "kind": "water=reservoir",
+   "d": 1398
+  },
+  "others": []
+ },
+ "stub": {
+  "ok": true,
+  "ours": [
+   45.738,
+   -123.19,
+   1000
+  ],
+  "best": {
+   "name": "L.L. Stub Stewart State Park",
+   "lat": 45.7288412,
+   "lon": -123.1878863,
+   "prio": 2,
+   "kind": "leisure=nature_reserve",
+   "d": 1032
+  },
+  "others": []
+ },
+ "buxton": {
+  "ok": true,
+  "ours": [
+   45.695,
+   -123.183,
+   600
+  ],
+  "best": {
+   "name": "Buxton Trestle",
+   "lat": 45.6972633,
+   "lon": -123.1818419,
+   "prio": 1,
+   "kind": "man_made=bridge",
+   "d": 267
+  },
+  "others": []
+ },
+ "lacamas": {
+  "ok": true,
+  "ours": [
+   45.621,
+   -122.405,
+   200
+  ],
+  "best": {
+   "name": "Lacamas Lake",
+   "lat": 45.616019,
+   "lon": -122.4252444,
+   "prio": 3,
+   "kind": "water=reservoir",
+   "d": 1669
+  },
+  "others": []
+ },
+ "moulton": {
+  "ok": true,
+  "ours": [
+   45.831,
+   -122.388,
+   600
+  ],
+  "best": {
+   "name": "Moulton Falls",
+   "lat": 45.831398,
+   "lon": -122.38955,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 128
+  },
+  "others": [
+   {
+    "name": "Moulton Falls",
+    "lat": 45.832773,
+    "lon": -122.3976411,
+    "prio": 0,
+    "kind": "natural=wood",
+    "d": 773
+   },
+   {
+    "name": "Moulton Falls",
+    "lat": 45.8347105,
+    "lon": -122.3866392,
+    "prio": 3,
+    "kind": "railway=stop",
+    "d": 426
+   }
+  ]
+ },
+ "latourell": {
+  "ok": true,
+  "ours": [
+   45.539,
+   -122.218,
+   600
+  ],
+  "best": {
+   "name": "Latourell Falls",
+   "lat": 45.5370493,
+   "lon": -122.2180013,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 217
+  },
+  "others": []
+ },
+ "shepperds": {
+  "ok": true,
+  "ours": [
+   45.547,
+   -122.195,
+   200
+  ],
+  "best": {
+   "name": "Shepperd's Dell Falls",
+   "lat": 45.5465155,
+   "lon": -122.1975401,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 205
+  },
+  "others": [
+   {
+    "name": "Shepperd's Dell State Natural Area",
+    "lat": 45.5605563,
+    "lon": -122.1638505,
+    "prio": 2,
+    "kind": "leisure=nature_reserve",
+    "d": 2856
+   }
+  ]
+ },
+ "bridalveil": {
+  "ok": true,
+  "ours": [
+   45.554,
+   -122.183,
+   300
+  ],
+  "best": {
+   "name": "Bridal Veil Falls",
+   "lat": 45.5544598,
+   "lon": -122.1802409,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 221
+  },
+  "others": []
+ },
+ "angels": {
+  "ok": true,
+  "ours": [
+   45.5603,
+   -122.172,
+   1600
+  ],
+  "best": {
+   "name": "Angel's Rest",
+   "lat": 45.5641142,
+   "lon": -122.1529651,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 1541
+  },
+  "others": []
+ },
+ "devils": {
+  "ok": false,
+  "ours": [
+   45.548,
+   -122.153,
+   2400
+  ],
+  "best": null,
+  "others": []
+ },
+ "wahkeena": {
+  "ok": true,
+  "ours": [
+   45.5753,
+   -122.1271,
+   1200
+  ],
+  "best": {
+   "name": "Wahkeena Falls",
+   "lat": 45.5746626,
+   "lon": -122.127595,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 81
+  },
+  "others": []
+ },
+ "multnomah": {
+  "ok": true,
+  "ours": [
+   45.5762,
+   -122.1158,
+   620
+  ],
+  "best": {
+   "name": "Multnomah Falls",
+   "lat": 45.5759525,
+   "lon": -122.1151867,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 55
+  },
+  "others": []
+ },
+ "larch": {
+  "ok": true,
+  "ours": [
+   45.5277,
+   -122.0868,
+   4055
+  ],
+  "best": {
+   "name": "Sherrard Point",
+   "lat": 45.532767,
+   "lon": -122.0878582,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 569
+  },
+  "others": []
+ },
+ "horsetail": {
+  "ok": true,
+  "ours": [
+   45.5904,
+   -122.0684,
+   300
+  ],
+  "best": {
+   "name": "Ponytail Falls",
+   "lat": 45.588656,
+   "lon": -122.0683595,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 194
+  },
+  "others": []
+ },
+ "triple": {
+  "ok": true,
+  "ours": [
+   45.583,
+   -122.075,
+   600
+  ],
+  "best": {
+   "name": "Triple Falls",
+   "lat": 45.5785911,
+   "lon": -122.0724841,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 528
+  },
+  "others": []
+ },
+ "elowah": {
+  "ok": true,
+  "ours": [
+   45.612,
+   -121.994,
+   200
+  ],
+  "best": {
+   "name": "Elowah Falls",
+   "lat": 45.6118714,
+   "lon": -121.9945664,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 46
+  },
+  "others": []
+ },
+ "wahclella": {
+  "ok": true,
+  "ours": [
+   45.6309,
+   -121.9535,
+   300
+  ],
+  "best": {
+   "name": "Wahclella Falls",
+   "lat": 45.6181781,
+   "lon": -121.9514053,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 1424
+  },
+  "others": []
+ },
+ "punchbowl": {
+  "ok": true,
+  "ours": [
+   45.6175,
+   -121.893,
+   400
+  ],
+  "best": {
+   "name": "Punch Bowl Falls",
+   "lat": 45.6216818,
+   "lon": -121.8946357,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 482
+  },
+  "others": []
+ },
+ "tunnel": {
+  "ok": true,
+  "ours": [
+   45.569,
+   -121.836,
+   1100
+  ],
+  "best": {
+   "name": "Tunnel Falls",
+   "lat": 45.584891,
+   "lon": -121.851887,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 2157
+  },
+  "others": []
+ },
+ "drycreek": {
+  "ok": true,
+  "ours": [
+   45.6555,
+   -121.864,
+   750
+  ],
+  "best": {
+   "name": "Dry Creek Falls",
+   "lat": 45.6571297,
+   "lon": -121.866641,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 274
+  },
+  "others": []
+ },
+ "starvation": {
+  "ok": true,
+  "ours": [
+   45.6872,
+   -121.6901,
+   200
+  ],
+  "best": {
+   "name": "Starvation Creek Falls",
+   "lat": 45.6871717,
+   "lon": -121.6884353,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 129
+  },
+  "others": []
+ },
+ "defiance": {
+  "ok": true,
+  "ours": [
+   45.648,
+   -121.723,
+   4960
+  ],
+  "best": {
+   "name": "Mount Defiance",
+   "lat": 45.6484508,
+   "lon": -121.7222975,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 74
+  },
+  "others": []
+ },
+ "mitchell": {
+  "ok": true,
+  "ours": [
+   45.702,
+   -121.608,
+   1180
+  ],
+  "best": {
+   "name": "Mitchell Point",
+   "lat": 45.7004398,
+   "lon": -121.6144305,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 529
+  },
+  "others": []
+ },
+ "mosier": {
+  "ok": true,
+  "ours": [
+   45.695,
+   -121.4,
+   300
+  ],
+  "best": {
+   "name": "Mosier Twin Tunnels",
+   "lat": 45.6851512,
+   "lon": -121.4204629,
+   "prio": 3,
+   "kind": "tunnel=yes",
+   "d": 1930
+  },
+  "others": []
+ },
+ "rowena": {
+  "ok": true,
+  "ours": [
+   45.681,
+   -121.301,
+   700
+  ],
+  "best": {
+   "name": "Rowena Crest",
+   "lat": 45.682699,
+   "lon": -121.2995812,
+   "prio": 2,
+   "kind": "place=locality",
+   "d": 219
+  },
+  "others": []
+ },
+ "mccall": {
+  "ok": true,
+  "ours": [
+   45.682,
+   -121.296,
+   1722
+  ],
+  "best": {
+   "name": "Tom McCall Point Trail",
+   "lat": 45.6740789,
+   "lon": -121.3018393,
+   "prio": 3,
+   "kind": "highway=path",
+   "d": 991
+  },
+  "others": []
+ },
+ "capehorn": {
+  "ok": true,
+  "ours": [
+   45.59,
+   -122.177,
+   1200
+  ],
+  "best": {
+   "name": "Cape Horn",
+   "lat": 45.5699449,
+   "lon": -122.196836,
+   "prio": 0,
+   "kind": "natural=cliff",
+   "d": 2712
+  },
+  "others": []
+ },
+ "beacon": {
+  "ok": true,
+  "ours": [
+   45.6286,
+   -122.0217,
+   848
+  ],
+  "best": {
+   "name": "Beacon Rock",
+   "lat": 45.6278394,
+   "lon": -122.021119,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 96
+  },
+  "others": []
+ },
+ "hamilton": {
+  "ok": true,
+  "ours": [
+   45.644,
+   -122.005,
+   2438
+  ],
+  "best": {
+   "name": "Hamilton Mountain",
+   "lat": 45.651032,
+   "lon": -122.0052574,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 782
+  },
+  "others": []
+ },
+ "table": {
+  "ok": true,
+  "ours": [
+   45.664,
+   -121.933,
+   3417
+  ],
+  "best": {
+   "name": "Table Mountain",
+   "lat": 45.6913634,
+   "lon": -121.983187,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 4946
+  },
+  "others": [
+   {
+    "name": "Table Mountain",
+    "lat": 45.5126632,
+    "lon": -121.890914,
+    "prio": 0,
+    "kind": "natural=peak",
+    "d": 17144
+   }
+  ]
+ },
+ "dog": {
+  "ok": true,
+  "ours": [
+   45.709,
+   -121.708,
+   2948
+  ],
+  "best": {
+   "name": "Dog Mountain",
+   "lat": 45.7169545,
+   "lon": -121.700449,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 1061
+  },
+  "others": []
+ },
+ "wind": {
+  "ok": true,
+  "ours": [
+   45.7055,
+   -121.843,
+   1907
+  ],
+  "best": {
+   "name": "Wind Mountain",
+   "lat": 45.7099163,
+   "lon": -121.755774,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 6791
+  },
+  "others": []
+ },
+ "coyote": {
+  "ok": true,
+  "ours": [
+   45.702,
+   -121.403,
+   1800
+  ],
+  "best": {
+   "name": "Coyote Wall",
+   "lat": 45.7081922,
+   "lon": -121.4025755,
+   "prio": 0,
+   "kind": "natural=cliff",
+   "d": 689
+  },
+  "others": []
+ },
+ "catherine": {
+  "ok": true,
+  "ours": [
+   45.711,
+   -121.364,
+   400
+  ],
+  "best": {
+   "name": "Catherine Creek",
+   "lat": 45.7355634,
+   "lon": -121.3885129,
+   "prio": 3,
+   "kind": "waterway=stream",
+   "d": 3329
+  },
+  "others": []
+ },
+ "fallscreek": {
+  "ok": true,
+  "ours": [
+   45.91,
+   -121.927,
+   1800
+  ],
+  "best": {
+   "name": "Falls Creek Falls",
+   "lat": 45.9099684,
+   "lon": -121.91379,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 1022
+  },
+  "others": []
+ },
+ "panther": {
+  "ok": true,
+  "ours": [
+   45.867,
+   -121.827,
+   1800
+  ],
+  "best": {
+   "name": "Panther Creek Falls",
+   "lat": 45.8672245,
+   "lon": -121.8286273,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 128
+  },
+  "others": []
+ },
+ "siouxon": {
+  "ok": true,
+  "ours": [
+   45.948,
+   -122.162,
+   1400
+  ],
+  "best": {
+   "name": "Siouxon Creek",
+   "lat": 45.9442604,
+   "lon": -122.2099744,
+   "prio": 3,
+   "kind": "waterway=river",
+   "d": 3733
+  },
+  "others": [
+   {
+    "name": "Siouxon Creek",
+    "lat": 45.9369108,
+    "lon": -122.0657413,
+    "prio": 3,
+    "kind": "waterway=stream",
+    "d": 7544
+   }
+  ]
+ },
+ "silverstar": {
+  "ok": true,
+  "ours": [
+   45.7477,
+   -122.2392,
+   4390
+  ],
+  "best": {
+   "name": "Silver Star Mountain",
+   "lat": 45.7477295,
+   "lon": -122.2390091,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 15
+  },
+  "others": [
+   {
+    "name": "Silver Star Mountain",
+    "lat": 45.7532631,
+    "lon": -122.2406925,
+    "prio": 0,
+    "kind": "natural=ridge",
+    "d": 629
+   }
+  ]
+ },
+ "harrys": {
+  "ok": true,
+  "ours": [
+   46.277,
+   -122.216,
+   4300
+  ],
+  "best": {
+   "name": "Harry's Ridge",
+   "lat": 46.2753694,
+   "lon": -122.173908,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 3240
+  },
+  "others": []
+ },
+ "apecave": {
+  "ok": true,
+  "ours": [
+   46.11,
+   -122.211,
+   2100
+  ],
+  "best": {
+   "name": "Ape Cave",
+   "lat": 46.1138476,
+   "lon": -122.2139702,
+   "prio": 0,
+   "kind": "natural=bare_rock",
+   "d": 485
+  },
+  "others": []
+ },
+ "lavacanyon": {
+  "ok": true,
+  "ours": [
+   46.165,
+   -122.087,
+   2900
+  ],
+  "best": {
+   "name": "Lava Canyon",
+   "lat": 46.1660357,
+   "lon": -122.0855958,
+   "prio": 0,
+   "kind": "natural=scree",
+   "d": 158
+  },
+  "others": []
+ },
+ "lewisriver": {
+  "ok": true,
+  "ours": [
+   46.156,
+   -121.881,
+   1500
+  ],
+  "best": {
+   "name": "Lower Lewis River Falls",
+   "lat": 46.154629,
+   "lon": -121.8804,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 159
+  },
+  "others": []
+ },
+ "ramona": {
+  "ok": true,
+  "ours": [
+   45.3818,
+   -121.7779,
+   3460
+  ],
+  "best": {
+   "name": "Ramona Falls",
+   "lat": 45.3800025,
+   "lon": -121.776265,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 237
+  },
+  "others": []
+ },
+ "mcneil": {
+  "ok": true,
+  "ours": [
+   45.3956,
+   -121.7362,
+   6100
+  ],
+  "best": {
+   "name": "McNeil Point Shelter",
+   "lat": 45.3954796,
+   "lon": -121.7319877,
+   "prio": 1,
+   "kind": "amenity=shelter",
+   "d": 329
+  },
+  "others": [
+   {
+    "name": "McNeil Point scramble trail",
+    "lat": 45.3956438,
+    "lon": -121.7346752,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 119
+   },
+   {
+    "name": "McNeil Point Trail #600M",
+    "lat": 45.3985159,
+    "lon": -121.7266826,
+    "prio": 3,
+    "kind": "highway=path",
+    "d": 811
+   }
+  ]
+ },
+ "bald": {
+  "ok": true,
+  "ours": [
+   45.403,
+   -121.76,
+   4500
+  ],
+  "best": {
+   "name": "Bald Mountain",
+   "lat": 45.4024715,
+   "lon": -121.7756568,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 1224
+  },
+  "others": []
+ },
+ "burnt": {
+  "ok": true,
+  "ours": [
+   45.359,
+   -121.813,
+   4100
+  ],
+  "best": {
+   "name": "Burnt Lake",
+   "lat": 45.3509674,
+   "lon": -121.8023926,
+   "prio": 3,
+   "kind": "water=lake",
+   "d": 1219
+  },
+  "others": []
+ },
+ "paradise": {
+  "ok": true,
+  "ours": [
+   45.358,
+   -121.728,
+   6000
+  ],
+  "best": {
+   "name": "Paradise Park",
+   "lat": 45.3493864,
+   "lon": -121.7449407,
+   "prio": 0,
+   "kind": "natural=grassland",
+   "d": 1634
+  },
+  "others": []
+ },
+ "zigzag": {
+  "ok": true,
+  "ours": [
+   45.327,
+   -121.733,
+   5900
+  ],
+  "best": {
+   "name": "Zigzag Canyon Rim",
+   "lat": 45.3422701,
+   "lon": -121.7411513,
+   "prio": 1,
+   "kind": "tourism=viewpoint",
+   "d": 1814
+  },
+  "others": []
+ },
+ "silcox": {
+  "ok": true,
+  "ours": [
+   45.353,
+   -121.713,
+   7000
+  ],
+  "best": {
+   "name": "Silcox Hut",
+   "lat": 45.3446261,
+   "lon": -121.7094854,
+   "prio": 1,
+   "kind": "tourism=alpine_hut",
+   "d": 971
+  },
+  "others": []
+ },
+ "littlezig": {
+  "ok": true,
+  "ours": [
+   45.317,
+   -121.79,
+   3200
+  ],
+  "best": {
+   "name": "Little Zigzag Falls",
+   "lat": 45.3129575,
+   "lon": -121.791067,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 457
+  },
+  "others": []
+ },
+ "mirror": {
+  "ok": true,
+  "ours": [
+   45.3003,
+   -121.7862,
+   4100
+  ],
+  "best": {
+   "name": "Mirror Lake",
+   "lat": 45.2969814,
+   "lon": -121.7927815,
+   "prio": 0,
+   "kind": "natural=water",
+   "d": 633
+  },
+  "others": []
+ },
+ "trillium": {
+  "ok": true,
+  "ours": [
+   45.268,
+   -121.737,
+   3600
+  ],
+  "best": {
+   "name": "Trillium Lake",
+   "lat": 45.269895,
+   "lon": -121.7393571,
+   "prio": 3,
+   "kind": "water=reservoir",
+   "d": 280
+  },
+  "others": []
+ },
+ "twinlakes": {
+  "ok": true,
+  "ours": [
+   45.238,
+   -121.665,
+   4100
+  ],
+  "best": {
+   "name": "Upper Twin Lake",
+   "lat": 45.2465248,
+   "lon": -121.6770942,
+   "prio": 0,
+   "kind": "natural=water",
+   "d": 1340
+  },
+  "others": []
+ },
+ "umbrella": {
+  "ok": true,
+  "ours": [
+   45.3075,
+   -121.6597,
+   5200
+  ],
+  "best": {
+   "name": "Umbrella Falls",
+   "lat": 45.3288296,
+   "lon": -121.6606807,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 2373
+  },
+  "others": []
+ },
+ "elkmeadows": {
+  "ok": true,
+  "ours": [
+   45.338,
+   -121.625,
+   5300
+  ],
+  "best": {
+   "name": "Elk Meadows",
+   "lat": 45.3441306,
+   "lon": -121.6174939,
+   "prio": 0,
+   "kind": "natural=grassland",
+   "d": 899
+  },
+  "others": []
+ },
+ "tamanawas": {
+  "ok": true,
+  "ours": [
+   45.3958,
+   -121.5784,
+   3400
+  ],
+  "best": {
+   "name": "Tamanawas Falls",
+   "lat": 45.4010092,
+   "lon": -121.589375,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 1034
+  },
+  "others": []
+ },
+ "cooperspur": {
+  "ok": true,
+  "ours": [
+   45.392,
+   -121.664,
+   8500
+  ],
+  "best": {
+   "name": "Cooper Spur",
+   "lat": 45.3798306,
+   "lon": -121.6729608,
+   "prio": 0,
+   "kind": "natural=ridge",
+   "d": 1523
+  },
+  "others": []
+ },
+ "lostlake": {
+  "ok": true,
+  "ours": [
+   45.497,
+   -121.818,
+   3150
+  ],
+  "best": {
+   "name": "Lost Lake",
+   "lat": 45.4893355,
+   "lon": -121.8236198,
+   "prio": 0,
+   "kind": "natural=water",
+   "d": 958
+  },
+  "others": []
+ },
+ "wildwood": {
+  "ok": true,
+  "ours": [
+   45.357,
+   -121.999,
+   1300
+  ],
+  "best": {
+   "name": "Wildwood Recreation Site",
+   "lat": 45.3554303,
+   "lon": -121.9867597,
+   "prio": 1,
+   "kind": "amenity=payment_centre",
+   "d": 972
+  },
+  "others": [
+   {
+    "name": "Wildwood Recreation Site",
+    "lat": 45.3512182,
+    "lon": -121.9911646,
+    "prio": 2,
+    "kind": "leisure=nature_reserve",
+    "d": 888
+   }
+  ]
+ },
+ "salmonriver": {
+  "ok": true,
+  "ours": [
+   45.27,
+   -121.94,
+   1500
+  ],
+  "best": {
+   "name": "Salmon River",
+   "lat": 45.2980893,
+   "lon": -121.9399783,
+   "prio": 3,
+   "kind": "waterway=stream",
+   "d": 3123
+  },
+  "others": [
+   {
+    "name": "Salmon River",
+    "lat": 45.2981689,
+    "lon": -121.9411178,
+    "prio": 3,
+    "kind": "waterway=river",
+    "d": 3133
+   },
+   {
+    "name": "Salmon River",
+    "lat": 45.3151523,
+    "lon": -121.9480287,
+    "prio": 3,
+    "kind": "waterway=river",
+    "d": 5060
+   },
+   {
+    "name": "Salmon River",
+    "lat": 45.3412282,
+    "lon": -121.9780715,
+    "prio": 3,
+    "kind": "waterway=river",
+    "d": 8461
+   }
+  ]
+ },
+ "lookoutmtn": {
+  "ok": true,
+  "ours": [
+   45.341,
+   -121.505,
+   6525
+  ],
+  "best": {
+   "name": "Lookout Mountain",
+   "lat": 45.3425035,
+   "lon": -121.5241884,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 1509
+  },
+  "others": []
+ },
+ "kings": {
+  "ok": true,
+  "ours": [
+   45.6047,
+   -123.5166,
+   3226
+  ],
+  "best": {
+   "name": "Kings Mountain",
+   "lat": 45.6146916,
+   "lon": -123.513991,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 1129
+  },
+  "others": []
+ },
+ "elk": {
+  "ok": true,
+  "ours": [
+   45.616,
+   -123.493,
+   2788
+  ],
+  "best": {
+   "name": "Elk Mountain",
+   "lat": 45.6163147,
+   "lon": -123.4848,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 639
+  },
+  "others": []
+ },
+ "university": {
+  "ok": true,
+  "ours": [
+   45.604,
+   -123.352,
+   1500
+  ],
+  "best": {
+   "name": "University Falls",
+   "lat": 45.5997154,
+   "lon": -123.3938004,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 3287
+  },
+  "others": []
+ },
+ "saddle": {
+  "ok": true,
+  "ours": [
+   45.9627,
+   -123.6889,
+   3288
+  ],
+  "best": {
+   "name": "Saddle Mountain",
+   "lat": 45.9690685,
+   "lon": -123.6853656,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 759
+  },
+  "others": []
+ },
+ "ecola": {
+  "ok": true,
+  "ours": [
+   45.93,
+   -123.98,
+   200
+  ],
+  "best": {
+   "name": "Indian Beach",
+   "lat": 45.9289107,
+   "lon": -123.9783388,
+   "prio": 0,
+   "kind": "natural=beach",
+   "d": 177
+  },
+  "others": [
+   {
+    "name": "Indian Beach",
+    "lat": 45.9311624,
+    "lon": -123.978539,
+    "prio": 3,
+    "kind": "information=board",
+    "d": 172
+   }
+  ]
+ },
+ "tillamookhead": {
+  "ok": true,
+  "ours": [
+   45.944,
+   -123.979,
+   1100
+  ],
+  "best": {
+   "name": "Tillamook Head",
+   "lat": 45.9465254,
+   "lon": -123.9933921,
+   "prio": 0,
+   "kind": "natural=cape",
+   "d": 1148
+  },
+  "others": []
+ },
+ "falcon": {
+  "ok": true,
+  "ours": [
+   45.768,
+   -123.958,
+   200
+  ],
+  "best": {
+   "name": "Cape Falcon",
+   "lat": 45.7663755,
+   "lon": -123.9822185,
+   "prio": 0,
+   "kind": "natural=cape",
+   "d": 1887
+  },
+  "others": []
+ },
+ "neahkahnie": {
+  "ok": true,
+  "ours": [
+   45.7381,
+   -123.937,
+   1631
+  ],
+  "best": {
+   "name": "Neahkahnie Mountain",
+   "lat": 45.7439091,
+   "lon": -123.9478698,
+   "prio": 0,
+   "kind": "natural=ridge",
+   "d": 1062
+  },
+  "others": [
+   {
+    "name": "Neahkahnie Mountain",
+    "lat": 45.7469182,
+    "lon": -123.9518544,
+    "prio": 0,
+    "kind": "natural=peak",
+    "d": 1513
+   }
+  ]
+ },
+ "munson": {
+  "ok": true,
+  "ours": [
+   45.365,
+   -123.77,
+   300
+  ],
+  "best": {
+   "name": "Munson Creek Falls",
+   "lat": 45.3622319,
+   "lon": -123.7690914,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 316
+  },
+  "others": []
+ },
+ "lookout": {
+  "ok": true,
+  "ours": [
+   45.341,
+   -124.057,
+   800
+  ],
+  "best": {
+   "name": "Cape Lookout",
+   "lat": 45.3592566,
+   "lon": -123.9700566,
+   "prio": 1,
+   "kind": "tourism=chalet",
+   "d": 7091
+  },
+  "others": [
+   {
+    "name": "Cape Lookout",
+    "lat": 45.3387834,
+    "lon": -124.0041232,
+    "prio": 2,
+    "kind": "place=locality",
+    "d": 4140
+   }
+  ]
+ },
+ "cascadehead": {
+  "ok": true,
+  "ours": [
+   45.058,
+   -123.996,
+   1200
+  ],
+  "best": {
+   "name": "Cascade Head",
+   "lat": 45.0512645,
+   "lon": -124.0174825,
+   "prio": 0,
+   "kind": "natural=cape",
+   "d": 1846
+  },
+  "others": [
+   {
+    "name": "Cascade Head",
+    "lat": 45.0590241,
+    "lon": -123.9790234,
+    "prio": 3,
+    "kind": "landuse=forest",
+    "d": 1338
+   }
+  ]
+ },
+ "godsthumb": {
+  "ok": true,
+  "ours": [
+   44.999,
+   -124.008,
+   400
+  ],
+  "best": {
+   "name": "God's Thumb",
+   "lat": 45.0283438,
+   "lon": -124.0107964,
+   "prio": 0,
+   "kind": "natural=peak",
+   "d": 3270
+  },
+  "others": []
+ },
+ "driftcreek": {
+  "ok": true,
+  "ours": [
+   44.94,
+   -123.855,
+   1000
+  ],
+  "best": {
+   "name": "Drift Creek Falls",
+   "lat": 44.9332317,
+   "lon": -123.8506915,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 825
+  },
+  "others": []
+ },
+ "silverfalls": {
+  "ok": true,
+  "ours": [
+   44.8783,
+   -122.6582,
+   1300
+  ],
+  "best": {
+   "name": "South Falls",
+   "lat": 44.8787874,
+   "lon": -122.6587828,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 71
+  },
+  "others": []
+ },
+ "abiqua": {
+  "ok": true,
+  "ours": [
+   44.927,
+   -122.568,
+   1000
+  ],
+  "best": {
+   "name": "Abiqua Falls",
+   "lat": 44.9264121,
+   "lon": -122.5676702,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 70
+  },
+  "others": []
+ },
+ "shellburg": {
+  "ok": true,
+  "ours": [
+   44.811,
+   -122.605,
+   1300
+  ],
+  "best": {
+   "name": "Shellburg Falls",
+   "lat": 44.8116845,
+   "lon": -122.6079106,
+   "prio": 1,
+   "kind": "tourism=viewpoint",
+   "d": 242
+  },
+  "others": []
+ },
+ "opal": {
+  "ok": true,
+  "ours": [
+   44.859,
+   -122.258,
+   2000
+  ],
+  "best": {
+   "name": "Opal Pool",
+   "lat": 44.8441248,
+   "lon": -122.2063364,
+   "prio": 3,
+   "kind": "water=pond",
+   "d": 4396
+  },
+  "others": []
+ },
+ "henline": {
+  "ok": true,
+  "ours": [
+   44.8546,
+   -122.3133,
+   1900
+  ],
+  "best": {
+   "name": "Henline Falls",
+   "lat": 44.848809,
+   "lon": -122.3396349,
+   "prio": 0,
+   "kind": "waterway=waterfall",
+   "d": 2174
+  },
+  "others": []
+ },
+ "bagby": {
+  "ok": true,
+  "ours": [
+   44.954,
+   -122.169,
+   2300
+  ],
+  "best": {
+   "name": "Bagby Hot Springs",
+   "lat": 44.9350234,
+   "lon": -122.1741399,
+   "prio": 0,
+   "kind": "natural=spring",
+   "d": 2149
+  },
+  "others": [
+   {
+    "name": "Bagby Hot Springs",
+    "lat": 44.9350316,
+    "lon": -122.1738244,
+    "prio": 1,
+    "kind": "tourism=attraction",
+    "d": 2143
+   }
+  ]
+ },
+ "smith": {
+  "ok": true,
+  "ours": [
+   44.3672,
+   -121.1406,
+   3300
+  ],
+  "best": {
+   "name": "Misery Ridge Trail",
+   "lat": 44.3705004,
+   "lon": -121.1409783,
+   "prio": 3,
+   "kind": "highway=path",
+   "d": 368
+  },
+  "others": []
+ }
+}
