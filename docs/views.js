@@ -1,4 +1,4 @@
-// Bottom nav, filter drawer, and the Trails / Kyle's Picks / Logbook / detail pages.
+// Bottom nav, filter drawer, and the Trails / Kyle's Picks / detail pages. The Train tab lives in train.js.
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -12,15 +12,16 @@ const mi = n => (n % 1 ? n.toFixed(1) : String(n));
 // ---------- navigation ----------
 function show(v) {
   if (v === 'filters') return openDrawer();
+  if (v === 'log') v = 'train';
   TP.view = v;
   TP.setCameraActive(v === 'camera');
   $$('#nav .nb').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  for (const id of ['trails', 'picks', 'log']) $('#v-' + id).classList.toggle('hidden', v !== id);
+  for (const id of ['trails', 'picks', 'train']) $('#v-' + id).classList.toggle('hidden', v !== id);
   $('#detail').classList.add('hidden');
   $('#app').dataset.view = v;
   if (v === 'trails') renderTrails();
   if (v === 'picks') renderPicks();
-  if (v === 'log') renderLog();
+  if (v === 'train' && TP.renderTrain) TP.renderTrain();
 }
 $$('#nav .nb').forEach(b => b.onclick = () => show(b.dataset.v));
 TP.show = show;
@@ -132,21 +133,6 @@ function renderPicks() {
 }
 $('#pickList').onclick = e => { const c = e.target.closest('.pcard'); if (c) openDetail(TP.byId.get(c.dataset.id)); };
 
-// ---------- Logbook ----------
-function renderLog() {
-  const walked = Object.entries(store.walked).map(([id, d]) => ({ h: TP.byId.get(id), d })).filter(x => x.h);
-  const someday = Object.keys(store.someday).map(id => TP.byId.get(id)).filter(h => h && !store.walked[h.id]);
-  const miles = walked.reduce((a, x) => a + x.h.rt, 0), feet = walked.reduce((a, x) => a + x.h.gain, 0);
-  $('#logSub').textContent = `${walked.length} of ${HIKES.length} trails · ${Math.round(miles)} miles · ${feet.toLocaleString()} ft climbed`;
-  $('#logBody').innerHTML = `
-    <h3 class="area"><span>Stamps</span><em>${walked.length}</em></h3>
-    ${walked.length ? `<div class="stampgrid">${walked.map(({ h, d }) => `
-      <button class="lstamp" data-id="${h.id}" style="--r:${rotFor(h.id)}deg"><span class="sn">${esc(h.name)}</span><span class="sd">${esc(d)}</span></button>`).join('')}</div>`
-      : `<p class="empty">No stamps yet. Tap “Walked it” on a trail's postcard to stamp it here.</p>`}
-    <h3 class="area"><span>Someday</span><em>${someday.length}</em></h3>
-    ${someday.length ? someday.map(row).join('') : `<p class="empty">Tap “Someday” on any trail to save it for later.</p>`}`;
-}
-$('#logBody').onclick = e => { const r = e.target.closest('[data-id]'); if (r) openDetail(TP.byId.get(r.dataset.id)); };
 
 // ---------- trail detail ----------
 let detailH = null;
@@ -187,7 +173,7 @@ function openDetail(h) {
   $('#dSome').onclick = () => { if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now(); TP.changed(); };
   $('#dWalk').onclick = () => {
     if (store.walked[h.id]) delete store.walked[h.id];
-    else store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
+    else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); }
     TP.changed();
   };
 }
@@ -199,7 +185,7 @@ TP.onChange(() => {
   if ($('#drawer').classList.contains('open')) renderDrawer();
   if (TP.view === 'trails') renderTrails();
   if (TP.view === 'picks') renderPicks();
-  if (TP.view === 'log') renderLog();
+  if (TP.view === 'train' && TP.renderTrain) TP.renderTrain();
   if (detailH && !$('#detail').classList.contains('hidden')) { const y = $('#detail').scrollTop; openDetail(detailH); $('#detail').scrollTop = y; }
 });
 badge();

@@ -320,7 +320,7 @@ $('#cClose').onclick = () => { st.locked = null; $('#card').classList.add('hidde
 $('#cWalk').onclick = () => {
   const h = st.locked; if (!h) return;
   if (store.walked[h.id]) delete store.walked[h.id];
-  else store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+  else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); }
   TP.changed(); paintCardState();
 };
 $('#cSome').onclick = () => {
@@ -440,7 +440,7 @@ $('#cMore').onclick = () => st.locked && TP.openDetail(st.locked);
 $('#cBig').onclick = () => st.locked && TP.openDetail(st.locked);
 // shared with the tabs
 TP.view = 'camera';
-Object.assign(TP, { st, lock, geoAll, dirName, wrap, setCameraActive,
+Object.assign(TP, { st, toast, lock, geoAll, dirName, wrap, setCameraActive,
   closeCard: () => { st.locked = null; $('#card').classList.add('hidden'); edgeKey = ''; } });
 TP.onChange(() => { measureSigns(); paintCardState(); edgeKey = ''; });
 resize(); geoAll();
