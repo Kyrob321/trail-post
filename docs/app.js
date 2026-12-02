@@ -115,7 +115,7 @@ function makeSign(h) {
 }
 function signHTML(h) {
   const mark = (store.walked[h.id] ? '<span class="ck">✓</span>' : store.someday[h.id] ? '<span class="st">☆</span>' : '')
-    + (TP.picks.has(h.id) ? '<span class="kp">♥</span>' : '');
+    + (TP.isPick(h) ? '<span class="kp">♥</span>' : '');
   return `${h.name}<span class="n">${h.mi < 10 ? h.mi.toFixed(1) : Math.round(h.mi)}</span>${mark}`;
 }
 function measureSigns() {

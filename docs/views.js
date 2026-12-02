@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const { store, picks } = TP;
+const { store } = TP;
 const HIKES = window.HIKES, AREAS = window.AREAS;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TAGS = { view: 'Views', water: 'Falls & rivers', lake: 'Lakes', summit: 'Summits', forest: 'Forest', coast: 'Coast', flowers: 'Wildflowers' };
@@ -30,7 +30,7 @@ function badge() { const n = TP.activeCount(); $('#fBadge').textContent = n || '
 function openDrawer() { renderDrawer(); $('#drawer').classList.add('open'); $('#scrim').classList.remove('hidden'); }
 function closeDrawer() { $('#drawer').classList.remove('open'); $('#scrim').classList.add('hidden'); }
 $('#scrim').onclick = closeDrawer; $('#drawerX').onclick = closeDrawer; $('#fShow').onclick = closeDrawer;
-$('#fReset').onclick = () => { store.filters = Object.assign({}, TP.DEF, { cats: [], diffs: [], areas: [] }); TP.changed(); };
+$('#fReset').onclick = () => { store.filters = Object.assign({}, TP.DEF, { cats: [], diffs: [], steeps: [], areas: [] }); TP.changed(); };
 
 function renderDrawer() {
   const f = store.filters;
@@ -38,10 +38,13 @@ function renderDrawer() {
   const one = (k, val, label) => `<button class="tagc${f[k] === val ? ' on' : ''}" data-k="${k}" data-val="${val}">${label}</button>`;
   const tog = (k, label, sub) => `<button class="tog${f[k] ? ' on' : ''}" data-t="${k}"><span class="box"></span><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
   $('#drawerBody').innerHTML = `
-    <section class="kyle">${tog('picksOnly', "Only Kyle's Picks", 'his favorites, marked ♥')}</section>
+    <section class="kyle"><h4>Built-in filters</h4>
+      <button class="preset${TP.kyleOn() ? ' on' : ''}" data-preset="kyle"><span class="box"></span><span><b>♥ Kyle's favorites</b><small>${TP.recipe(TP.KYLE).join(' · ')}</small></span></button></section>
     <section><h4>What's out there</h4><div class="chips">${Object.entries(TAGS).map(([k, l]) => multi('cats', k, l)).join('')}</div>
       <p class="sub">Pick any. Nothing picked means everything.</p></section>
     <section><h4>How hard</h4><div class="chips">${['Easy', 'Moderate', 'Hard'].map(d => multi('diffs', d, d)).join('')}</div></section>
+    <section><h4>How steep</h4><div class="chips">${[['Gentle', 'Gentle'], ['Rolling', 'Rolling'], ['Steep', 'Steep']].map(([v, l]) => multi('steeps', v, l)).join('')}</div>
+      <p class="sub">Climb per mile: gentle under 120 ft, rolling 120–250, steep 250+.</p></section>
     <section><h4>Round trip</h4><div class="chips">${[[3, 'Under 3 mi'], [6, 'Under 6'], [10, 'Under 10'], [16, 'Any length']].map(([v, l]) => one('maxRt', v, l)).join('')}</div></section>
     <section><h4>Climbing</h4><div class="chips">${[[500, 'Under 500 ft'], [1500, 'Under 1,500'], [3000, 'Under 3,000'], [5000, 'Any']].map(([v, l]) => one('maxGain', v, l)).join('')}</div></section>
     <section><h4>How far away</h4><div class="chips">${[[10, '10 mi'], [25, '25 mi'], [50, '50 mi'], [100, '100 mi'], [9999, 'Anywhere']].map(([v, l]) => one('maxDist', v, l)).join('')}</div></section>
@@ -57,7 +60,8 @@ function renderDrawer() {
 $('#drawerBody').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const f = store.filters;
-  if (b.dataset.g) {
+  if (b.dataset.preset) { if (TP.kyleOn()) store.filters = Object.assign({}, TP.DEF, { cats: [], diffs: [], steeps: [], areas: [] }); else TP.applyKyle(); }
+  else if (b.dataset.g) {
     const g = b.dataset.g, v = g === 'areas' ? +b.dataset.val : b.dataset.val;
     f[g] = f[g].includes(v) ? f[g].filter(x => x !== v) : [...f[g], v];
   } else if (b.dataset.k) f[b.dataset.k] = +b.dataset.val;
@@ -80,7 +84,7 @@ function row(h) {
   const w = store.walked[h.id], s = store.someday[h.id];
   return `<button class="trow" data-id="${h.id}">
     <i class="bl${w ? ' w' : s ? ' s' : ''}"></i>
-    <span class="tn">${esc(h.name)}${picks.has(h.id) ? '<b class="kp">♥</b>' : ''}</span>
+    <span class="tn">${esc(h.name)}${TP.isPick(h) ? '<b class="kp">♥</b>' : ''}</span>
     <span class="tm">${mi(h.rt)} mi · ${h.gain.toLocaleString()} ft · ${TP.diff(h)}${h.pass ? ' · pass' : ''}</span>
     <span class="ta">${TP.away(h)}<small>mi ${TP.dirName(h.brg)}</small></span>
   </button>`;
@@ -108,14 +112,22 @@ $('#trailList').onclick = e => { const r = e.target.closest('.trow'); if (r) ope
 
 // ---------- Kyle's Picks ----------
 function renderPicks() {
-  const list = [...picks.values()].map(p => ({ p, h: TP.byId.get(p.id) })).filter(x => x.h);
-  $('#pickList').innerHTML = list.length ? list.map(({ p, h }, i) => `
-    <button class="pcard" data-id="${h.id}" style="--r:${i % 2 ? 1.6 : -1.4}deg">
+  const list = HIKES.filter(TP.isPick).sort((a, b) => a.mi - b.mi);
+  const on = TP.kyleOn();
+  $('#pickSub').textContent = `${list.length} trail${list.length === 1 ? '' : 's'} match Kyle's taste`;
+  $('#pickList').innerHTML = `
+    <div class="recipe">
+      <span class="rl">Kyle likes hikes that are</span>
+      <div class="chips">${TP.recipe(TP.KYLE).map(t => `<span class="tagc on">${esc(t)}</span>`).join('')}</div>
+      <button id="useKyle" class="plank right${on ? ' isOn' : ''}">${on ? 'On in the camera ✓' : 'Use in the camera'}</button>
+    </div>` + (list.length ? list.map((h, i) => `
+    <button class="pcard" data-id="${h.id}" style="--r:${i % 2 ? 1.2 : -1.1}deg">
       <span class="pg">Greetings from</span>
       <span class="pn">${esc(h.name)}</span>
-      <span class="pnote">${esc(p.note)}</span>
-      <span class="pm">${mi(h.rt)} mi · ${h.gain.toLocaleString()} ft · ${TP.away(h)} mi away${store.walked[h.id] ? ' · <b>walked ✓</b>' : ''}</span>
-    </button>`).join('') : `<p class="empty">Kyle hasn't picked any yet.</p>`;
+      <span class="pfit">${TP.diff(h).toLowerCase()} · ${TP.ftPerMi(h)} ft of climb per mile · ${h.tags.map(t => TP.TAGS[t].toLowerCase()).join(', ')}</span>
+      <span class="pm">${mi(h.rt)} mi round trip · ${h.gain.toLocaleString()} ft · ${TP.away(h)} mi ${TP.dirName(h.brg)}${store.walked[h.id] ? ' · <b>walked ✓</b>' : ''}</span>
+    </button>`).join('') : `<p class="empty">No trails match Kyle's favorites yet.</p>`);
+  $('#useKyle').onclick = e => { e.stopPropagation(); TP.applyKyle(); TP.changed(); show('camera'); };
 }
 $('#pickList').onclick = e => { const c = e.target.closest('.pcard'); if (c) openDetail(TP.byId.get(c.dataset.id)); };
 
@@ -139,7 +151,7 @@ $('#logBody').onclick = e => { const r = e.target.closest('[data-id]'); if (r) o
 let detailH = null;
 function openDetail(h) {
   detailH = h;
-  const p = picks.get(h.id), w = store.walked[h.id], s = store.someday[h.id];
+  const p = TP.isPick(h), w = store.walked[h.id], s = store.someday[h.id];
   const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $('#detail').innerHTML = `
     <button class="back" id="dBack">‹ back</button>
@@ -150,11 +162,11 @@ function openDetail(h) {
     </div>
     <div class="dbody">
       <p class="blurb">${esc(h.blurb)}</p>
-      ${p ? `<div class="knote"><span>Kyle says</span>${esc(p.note)}</div>` : ''}
+      ${p ? `<div class="knote"><span>♥ One of Kyle's favorites</span>${TP.recipe(TP.KYLE).join(', ').toLowerCase()}: just how he likes them</div>` : ''}
       <dl class="stats">
         ${stat('Round trip', mi(h.rt) + ' mi')}${stat('Climb', h.gain.toLocaleString() + ' ft')}${stat('Difficulty', TP.diff(h))}
         ${stat('From you', `${TP.away(h)} mi ${TP.dirName(h.brg)}`)}${stat('Drive', TP.drive(h))}${stat('Season', TP.season(h))}
-        ${stat('High point', h.elev.toLocaleString() + ' ft')}${stat('Area', AREAS[h.area])}${stat('Parking', h.pass ? esc(h.pass) : 'No pass known')}
+        ${stat('High point', h.elev.toLocaleString() + ' ft')}${stat('Steepness', `${TP.steep(h)}<small> ${TP.ftPerMi(h)} ft/mi</small>`)}${stat('Parking', h.pass ? esc(h.pass) : 'No pass known')}
       </dl>
       <div class="chips">${h.tags.map(t => `<span class="tagc on static">${TAGS[t]}</span>`).join('')}</div>
       <button id="dLook" class="plank right look">Point me there</button>
