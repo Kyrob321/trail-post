@@ -332,3 +332,25 @@ h3.area em{font-family:var(--type);font-style:normal;font-size:11px;color:rgba(4
 .tt-prog i.rest{width:7px;height:7px;margin-top:3px}
 .tt-prog i.d{background:var(--cream);border-color:var(--cream)}
 .tt-prog i.c{background:var(--rust);border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,180,95,.25)}
+
+/* ---------- walkthrough tour ---------- */
+.qbtn{position:absolute;right:14px;top:0;pointer-events:auto;width:34px;height:34px;border-radius:50%;background:var(--cream);color:var(--ink);font-family:var(--slab);font-weight:800;font-size:17px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+#tour{position:absolute;inset:0;z-index:60;touch-action:none}
+#tour.hidden{display:none}
+.tdim{position:absolute;background:rgba(15,10,6,.68);pointer-events:none}
+.tspot{position:absolute;border-radius:4px;box-shadow:0 0 0 2px var(--gold),0 0 16px 4px rgba(242,180,95,.55);pointer-events:none}
+.tspot.none{display:none}
+.tcard{position:absolute;left:16px;right:16px;bottom:calc(var(--navh) + 18px);background:#fbf6e8;color:var(--ink);padding:14px 16px 12px;border-radius:3px;box-shadow:0 10px 28px rgba(0,0,0,.5);transform:rotate(-.6deg)}
+.tcard.mid{top:30% !important;bottom:auto !important}
+.tcard::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:16px;transform:translateX(-50%) rotate(-3deg);background:rgba(240,214,160,.8)}
+.tstep{display:flex;gap:5px;margin-bottom:8px}
+.tstep i{width:7px;height:7px;transform:rotate(45deg);border:1.2px solid var(--wood)}
+.tstep i.d{background:var(--wood)}.tstep i.on{background:var(--rust);border-color:var(--rust)}
+.tcard h3{font-family:var(--slab);font-size:19px;line-height:1.15;color:var(--wood);margin-bottom:6px}
+.tcard p{font-family:var(--type);font-size:14px;line-height:1.5}
+.tcard p b{font-family:var(--slab)}
+.tbtns{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tskip,.tback{font-family:var(--type);font-size:13px;color:rgba(42,28,18,.7);padding:10px 6px;text-decoration:underline;text-underline-offset:3px}
+.tback{margin-left:auto}
+.tnext{font-size:14px;padding:11px 30px 10px 16px}
+.ptog{margin:14px 16px 0;width:auto;border-top:1px dashed rgba(42,28,18,.25);padding-top:12px}

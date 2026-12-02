@@ -24,6 +24,7 @@ function show(v) {
   if (v === 'train' && TP.renderTrain) TP.renderTrain();
 }
 $$('#nav .nb').forEach(b => b.onclick = () => show(b.dataset.v));
+$('#tourBtn').onclick = () => TP.startTour && TP.startTour();
 TP.show = show;
 
 function badge() { const n = TP.activeCount(); $('#fBadge').textContent = n || ''; }

@@ -6,7 +6,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const { store } = TP;
 const DAY = 864e5;
-store.train = Object.assign({ raceDate: null, division: 'mixed', days: 4, start: null, log: {}, sims: [], timer: null }, store.train || {});
+store.train = Object.assign({ raceDate: null, division: 'mixed', days: 4, start: null, log: {}, sims: [], timer: null, partner: false, sound: true }, store.train || {});
 const T = store.train;
 
 // ---------- race facts ----------
@@ -18,14 +18,14 @@ const DIVS = {
   wpro:     { name: "Women's Pro",     push: '152 kg', pull: '103 kg', carry: '2 × 24 kg', bag: '20 kg', ball: '6 kg' },
 };
 const STATIONS = [
-  { k: 'ski',   name: 'SkiErg',             dist: 1000, unit: 'm',    sub: 'No SkiErg? Row the distance, then 3 × 15 straight-arm cable pulldowns.' },
-  { k: 'push',  name: 'Sled Push',          dist: 50,   unit: 'm',    w: 'push',  sub: 'No sled? Push a powered-off treadmill, or heavy leg press 4 × 10 + 20 m walking lunges.' },
-  { k: 'pull',  name: 'Sled Pull',          dist: 50,   unit: 'm',    w: 'pull',  sub: 'No sled? Heavy seated cable row 4 × 10, then 2 min walking backwards up a steep treadmill.' },
-  { k: 'bbj',   name: 'Burpee Broad Jumps', dist: 80,   unit: 'm',    sub: 'Works in any gym: burpee, then jump forward and land soft.' },
-  { k: 'row',   name: 'Row',                dist: 1000, unit: 'm',    sub: '' },
-  { k: 'carry', name: 'Farmers Carry',      dist: 200,  unit: 'm',    w: 'carry', sub: 'Dumbbells or kettlebells at race weight.' },
-  { k: 'lunge', name: 'Sandbag Lunges',     dist: 100,  unit: 'm',    w: 'bag',   sub: 'No sandbag? Hug a weight plate, or hold a barbell on your back.' },
-  { k: 'wall',  name: 'Wall Balls',         dist: 100,  unit: 'reps', w: 'ball',  sub: 'Medicine ball to a target on the wall; squat all the way down every rep.' },
+  { k: 'ski',   name: 'SkiErg',             dist: 1000, unit: 'm',    swap: 'every 250 m', sub: 'No SkiErg? Row the distance, then 3 × 15 straight-arm cable pulldowns.' },
+  { k: 'push',  name: 'Sled Push',          dist: 50,   unit: 'm',    w: 'push',  swap: 'every length', sub: 'No sled? Push a powered-off treadmill, or heavy leg press 4 × 10 + 20 m walking lunges.' },
+  { k: 'pull',  name: 'Sled Pull',          dist: 50,   unit: 'm',    w: 'pull',  swap: 'every length', sub: 'No sled? Heavy seated cable row 4 × 10, then 2 min walking backwards up a steep treadmill.' },
+  { k: 'bbj',   name: 'Burpee Broad Jumps', dist: 80,   unit: 'm',    swap: 'every 20 m', sub: 'Works in any gym: burpee, then jump forward and land soft.' },
+  { k: 'row',   name: 'Row',                dist: 1000, unit: 'm',    swap: 'every 250 m', sub: '' },
+  { k: 'carry', name: 'Farmers Carry',      dist: 200,  unit: 'm',    w: 'carry', swap: 'every 50 m', sub: 'Dumbbells or kettlebells at race weight.' },
+  { k: 'lunge', name: 'Sandbag Lunges',     dist: 100,  unit: 'm',    w: 'bag',   swap: 'every 25 m', sub: 'No sandbag? Hug a weight plate, or hold a barbell on your back.' },
+  { k: 'wall',  name: 'Wall Balls',         dist: 100,  unit: 'reps', w: 'ball',  swap: 'every 10 reps', sub: 'Medicine ball to a target on the wall; squat all the way down every rep.' },
 ];
 const wt = s => s.w ? DIVS[T.division][s.w] : '';
 const amt = (s, frac) => {
@@ -110,6 +110,17 @@ function sessionsFor(w) {
       const strength = { Base: 'Strength: back squat 4 × 6, Romanian deadlift 3 × 8, push press 3 × 8.', Build: 'Strength: front squat 4 × 5, deadlift 3 × 5, pull-ups 3 × as many as you can.',
         Sharpen: 'Strength: 3 × 5 squats, lighter and fast.', 'Race week': 'Skip heavy lifting. 10 min mobility instead.' }[ph];
       if (ph === 'Race week') { out.push({ key: kind, icon: 'station', title: 'Light stations', sub: 'stay sharp', lines: ['2 rounds: 250 m row + 15 wall balls, easy pace.', strength] }); continue; }
+      if (T.partner) {
+        const f2 = Math.min(0.9, frac + 0.15);
+        out.push({ key: kind, icon: 'station', title: `${pair[0].name} + ${pair[1].name}`, sub: `partner rounds · ${rounds} each`, partner: true,
+          lines: ['I go, you go: one of you works while the other catches their breath, then swap. That rest is built in, so push the pace.',
+            ...pair.map(s => `${rounds} rounds each: ${amt(s, f2)} ${s.name}${wt(s) ? ` (race weight ${wt(s)})` : ''}.${s.sub ? ' ' + s.sub : ''}`),
+            'Rest 90 s after you have both done a round.', strength],
+          timer: Array.from({ length: rounds }, (_, i) => [
+            ...pair.flatMap(s => [{ label: `You · ${s.name} · ${amt(s, f2)}`, kind: 'station' }, { label: `Partner · ${s.name} · ${amt(s, f2)}`, kind: 'rest' }]),
+            ...(i < rounds - 1 ? [{ label: 'Rest', kind: 'rest', target: 90 }] : [])]).flat() });
+        continue;
+      }
       out.push({ key: kind, icon: 'station', title: `${pair[0].name} + ${pair[1].name}`, sub: `${rounds} rounds + strength`,
         lines: [...pair.map(s => `${rounds} rounds: ${amt(s, frac)} ${s.name}${wt(s) ? ` (race weight ${wt(s)})` : ''}.${s.sub ? ' ' + s.sub : ''}`), 'Rest 90 s between rounds.', strength],
         timer: Array.from({ length: rounds }, (_, i) => [
@@ -127,6 +138,15 @@ function sessionsFor(w) {
       }
       const rounds = ph === 'Base' ? clamp(2 + Math.floor(L / 3), 2, 4) : clamp(3 + Math.floor(L / 3), 3, de ? 3 : 6);
       const st = Array.from({ length: rounds }, (_, i) => STATIONS[(w * 2 + i) % 8]);
+      if (T.partner) {
+        out.push({ key: kind, icon: 'flag', title: 'Run + stations together', sub: `${rounds} rounds · race style`, partner: true,
+          lines: [`${rounds} rounds, just like race day: run 1 km side by side, then share the full station between you.`,
+            ...st.map((s, i) => `Round ${i + 1}: 1 km run together → ${s.unit === 'reps' ? s.dist + ' reps' : s.dist.toLocaleString() + ' m'} ${s.name}${wt(s) ? ` @ ${wt(s)}` : ''}, swap ${s.swap}`),
+            'Run at the slower partner\'s pace. In Doubles you have to cross every line together.',
+            'Try different swap patterns and keep the one that feels fastest. That becomes your race plan.'],
+          timer: st.flatMap(s => [{ label: 'Run 1 km together', kind: 'run' }, { label: `${s.name} · ${s.unit === 'reps' ? s.dist + ' reps' : s.dist.toLocaleString() + ' m'} shared`, kind: 'station', w: `swap ${s.swap}` }]) });
+        continue;
+      }
       out.push({ key: kind, icon: 'flag', title: 'Run + stations', sub: `${rounds} rounds`,
         lines: [`${rounds} rounds of 1 km run, straight into a station at half race volume:`, ...st.map((s, i) => `Round ${i + 1}: 1 km run → ${amt(s, 0.5)} ${s.name}${wt(s) ? ` @ ${wt(s)}` : ''}`),
           'This teaches your legs to run tired, which is the whole game in HYROX.', 'Doubles: in the race you split station work, so here do it all yourself. You\'ll be strong either way.'],
@@ -172,10 +192,10 @@ $('#trainTabs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b
 let editing = false;
 function setupHTML() {
   const minD = iso(new Date(Date.now() + 21 * DAY));
-  const d = T.raceDate || iso(new Date(Date.now() + 16 * 7 * DAY));
+  const d = T.raceDate || '2027-03-20';
   return `<div class="tsetup">
     <h2>Pick your summit</h2>
-    <p>When's the race? The plan climbs week by week from now to race day, and adjusts to how your training actually goes.</p>
+    <p>When's your March doubles race? The plan climbs week by week from now to race day, and adjusts to how your training actually goes.</p>
     <label class="fl">Race date<input type="date" id="tDate" min="${minD}" value="${d}"></label>
     <div class="fl">Division</div>
     <div class="chips">${Object.entries(DIVS).map(([k, v]) => `<button class="tagc${T.division === k ? ' on' : ''}" data-div="${k}">${v.name}</button>`).join('')}</div>
@@ -233,8 +253,9 @@ function weekHTML(sh) {
         ${L && L.done ? `<span class="stamp2">✓ ${EFF[L.effort] || 'done'}</span>` : ''}
       </button>`;
     }).join('')}</div>
+    <button class="tog ptog${T.partner ? ' on' : ''}" id="tPartner"><span class="box"></span><span>Training with my partner<small>Switches the stations and combo days to share-the-work Doubles workouts.</small></span></button>
     <p class="any">Do them in any order this week.</p>
-    <button class="link setlink" id="tEdit">plan settings</button>`;
+    <button class="link setlink" id="tEdit">plan settings</button><button class="link setlink" id="tTour">how this app works</button>`;
 }
 
 // session sheet
@@ -282,6 +303,8 @@ $('#trainBody').addEventListener('click', e => {
   const b = e.target.closest('button,[data-id]'); if (!b) return;
   if (b.dataset.s) return openSession(b.dataset.s);
   if (b.id === 'tEdit') { editing = true; return render(); }
+  if (b.id === 'tTour') return TP.startTour();
+  if (b.id === 'tPartner') { T.partner = !T.partner; TP.changed(); return; }
   if (b.dataset.div) { T.division = b.dataset.div; TP.save(); return render(); }
   if (b.dataset.days) { T.days = +b.dataset.days; TP.save(); return render(); }
   if (b.id === 'tGo') {
@@ -308,15 +331,33 @@ function timerMenuHTML() {
     <button class="trow" data-tsim="half"><i class="bl"></i><span class="tn">Half race sim</span><span class="tm">4 × 1 km + SkiErg, Sled Push, Row, Wall Balls</span><span class="ta">›</span></button>
     <h3 class="area"><span>Run + stations</span></h3>
     <div class="chips pad">${[2, 3, 4, 6].map(n => `<button class="tagc" data-tcombo="${n}">${n} rounds</button>`).join('')}</div>
-    <p class="fine2 pad">The timer keeps your screen awake. Tap the big button as you finish each piece to record your split.</p>
+    <p class="fine2 pad">The timer keeps your screen awake. Tap the big button as you finish each piece to record your split. Rests count down with three beeps, then a double beep to go.</p>
   </div>`;
 }
 
-let wake = null, tick = null;
+let wake = null, tick = null, actx = null;
+// sound: needs a tap to unlock, so it's set up when the timer starts
+function audioOn() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // play even with the iPhone's silent switch on
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (_) {}
+}
+function beep(freq = 880, ms = 140, n = 1) {
+  if (T.sound && actx) for (let i = 0; i < n; i++) {
+    const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * (ms + 90) / 1000;
+    o.type = 'triangle'; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+    o.start(t0); o.stop(t0 + ms / 1000 + 0.05);
+  }
+}
+const buzz = p => { try { T.sound && navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 async function keepAwake(on) {
   try { if (on && 'wakeLock' in navigator && !wake) wake = await navigator.wakeLock.request('screen'); if (!on && wake) { await wake.release(); wake = null; } } catch (_) {}
 }
 function startTimer(segments, meta) {
+  audioOn();
   T.timer = { segments, meta, idx: 0, t0: Date.now(), segT0: Date.now(), paused: null, pausedTotal: 0, splits: [] };
   TP.save(); showTimer();
 }
@@ -333,6 +374,12 @@ function paintTimer() {
   const seg = t.segments[t.idx], next = t.segments[t.idx + 1];
   const total = (now() - t.t0) / 1000, segS = (now() - t.segT0) / 1000;
   const over = seg.target && segS >= seg.target;
+  // countdown beeps: 3, 2, 1, then a long double beep (and a buzz where the phone supports it)
+  if (seg.target && !t.paused) {
+    const left = Math.ceil(seg.target - segS), key = t.idx + ':' + left;
+    if (left <= 3 && left >= 1 && t.beeped !== key) { t.beeped = key; beep(660, 110); }
+    if (left <= 0 && t.beeped !== t.idx + ':go') { t.beeped = t.idx + ':go'; beep(990, 260, 2); buzz([250, 100, 250]); }
+  }
   if (!el.dataset.idx || +el.dataset.idx !== t.idx || el.dataset.mode !== 'run') {
     el.dataset.idx = t.idx; el.dataset.mode = 'run';
     el.innerHTML = `
@@ -343,7 +390,7 @@ function paintTimer() {
       <div class="tt-next">${next ? 'Next: ' + esc(next.label) : 'Last one!'}</div>
       <div class="tt-prog">${t.segments.map((x, i) => `<i class="${x.kind}${i < t.idx ? ' d' : i === t.idx ? ' c' : ''}"></i>`).join('')}</div>
       <button class="tt-done" id="ttDone">${seg.kind === 'rest' ? 'Go ›' : 'Done ✓'}</button>
-      <div class="tt-row"><button id="ttPause">${t.paused ? 'Resume' : 'Pause'}</button><button id="ttEnd">End</button></div>`;
+      <div class="tt-row"><button id="ttPause">${t.paused ? 'Resume' : 'Pause'}</button><button id="ttSound">${T.sound ? 'Sound on' : 'Sound off'}</button><button id="ttEnd">End</button></div>`;
   }
   $('#ttTotal').textContent = mmss(total);
   $('#ttSeg').textContent = seg.target ? (over ? `${mmss(segS)} · time's up` : `${mmss(seg.target - segS)} left`) : mmss(segS);
@@ -368,10 +415,12 @@ $('#timer').addEventListener('click', e => {
     const seg = t.segments[t.idx], n = now();
     if (n - t.segT0 < 1500) return; // ignore an accidental double tap
     t.splits.push({ label: seg.label, kind: seg.kind, sec: (n - t.segT0) / 1000 });
-    t.idx++; t.segT0 = n; TP.save(); paintTimer();
+    t.idx++; t.segT0 = n; TP.save(); audioOn(); beep(t.idx >= t.segments.length ? 1170 : 780, 90); buzz(40); paintTimer();
   } else if (b.id === 'ttPause') {
     if (t.paused) { t.pausedTotal += Date.now() - t.paused; t.paused = null; } else t.paused = Date.now();
     TP.save(); $('#timer').dataset.idx = ''; paintTimer();
+  } else if (b.id === 'ttSound') {
+    T.sound = !T.sound; TP.save(); audioOn(); b.textContent = T.sound ? 'Sound on' : 'Sound off'; beep(880, 90);
   } else if (b.id === 'ttEnd') {
     if (t.splits.length && confirm('End now? Your splits so far are kept.')) { t.segments = t.segments.slice(0, t.idx); paintDone(); }
     else if (!t.splits.length) closeTimer();

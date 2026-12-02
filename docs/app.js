@@ -417,6 +417,7 @@ async function begin(mode) {
   $('#start').classList.add('gone');
   resize(); geoAll(); updateWhere();
   requestAnimationFrame(frame);
+  TP.onBegin && TP.onBegin(mode);
 }
 $('#goDemo').onclick = () => begin('demo');
 $('#goLive').onclick = async () => {
