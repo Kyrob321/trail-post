@@ -13,6 +13,7 @@ const mi = n => (n % 1 ? n.toFixed(1) : String(n));
 function show(v) {
   if (v === 'filters') return openDrawer();
   TP.view = v;
+  TP.setCameraActive(v === 'camera');
   $$('#nav .nb').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   for (const id of ['trails', 'picks', 'log']) $('#v-' + id).classList.toggle('hidden', v !== id);
   $('#detail').classList.add('hidden');
@@ -27,8 +28,8 @@ TP.show = show;
 function badge() { const n = TP.activeCount(); $('#fBadge').textContent = n || ''; }
 
 // ---------- filter drawer ----------
-function openDrawer() { renderDrawer(); $('#drawer').classList.add('open'); $('#scrim').classList.remove('hidden'); }
-function closeDrawer() { $('#drawer').classList.remove('open'); $('#scrim').classList.add('hidden'); }
+function openDrawer() { TP.setCameraActive(false); renderDrawer(); $('#drawer').classList.add('open'); $('#scrim').classList.remove('hidden'); }
+function closeDrawer() { TP.setCameraActive(TP.view === 'camera' && $('#detail').classList.contains('hidden')); $('#drawer').classList.remove('open'); $('#scrim').classList.add('hidden'); }
 $('#scrim').onclick = closeDrawer; $('#drawerX').onclick = closeDrawer; $('#fShow').onclick = closeDrawer;
 $('#fReset').onclick = () => { store.filters = Object.assign({}, TP.DEF, { cats: [], diffs: [], steeps: [], areas: [] }); TP.changed(); };
 
@@ -47,7 +48,7 @@ function renderDrawer() {
       <p class="sub">Climb per mile: gentle under 120 ft, rolling 120–250, steep 250+.</p></section>
     <section><h4>Round trip</h4><div class="chips">${[[3, 'Under 3 mi'], [6, 'Under 6'], [10, 'Under 10'], [16, 'Any length']].map(([v, l]) => one('maxRt', v, l)).join('')}</div></section>
     <section><h4>Climbing</h4><div class="chips">${[[500, 'Under 500 ft'], [1500, 'Under 1,500'], [3000, 'Under 3,000'], [5000, 'Any']].map(([v, l]) => one('maxGain', v, l)).join('')}</div></section>
-    <section><h4>How far away</h4><div class="chips">${[[10, '10 mi'], [25, '25 mi'], [50, '50 mi'], [100, '100 mi'], [9999, 'Anywhere']].map(([v, l]) => one('maxDist', v, l)).join('')}</div></section>
+    <section><h4>How far away</h4><div class="chips">${[[10, '10 mi'], [25, '25 mi'], [40, '40 mi'], [60, '60 mi'], [100, '100 mi'], [9999, 'Anywhere']].map(([v, l]) => one('maxDist', v, l)).join('')}</div></section>
     <section><h4>Where</h4><div class="chips">${AREAS.map((a, i) => multi('areas', i, a)).join('')}</div></section>
     <section><h4>Extras</h4>
       ${tog('inSeason', 'Good this time of year', 'skips trails that are usually snowed in')}
@@ -179,8 +180,9 @@ function openDetail(h) {
     </div>`;
   const big = $('#detail .dbig'); let fs = 46; big.style.fontSize = fs + 'px';
   while (fs > 22 && big.scrollWidth > big.clientWidth) { fs -= 2; big.style.fontSize = fs + 'px'; }
+  TP.setCameraActive(false);
   $('#detail').classList.remove('hidden'); $('#detail').scrollTop = 0;
-  $('#dBack').onclick = () => $('#detail').classList.add('hidden');
+  $('#dBack').onclick = () => { $('#detail').classList.add('hidden'); TP.setCameraActive(TP.view === 'camera'); };
   $('#dLook').onclick = () => { show('camera'); TP.lock(h); };
   $('#dSome').onclick = () => { if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now(); TP.changed(); };
   $('#dWalk').onclick = () => {

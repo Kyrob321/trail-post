@@ -388,11 +388,21 @@ addEventListener('keydown', e => {
 });
 
 // ---------- main loop ----------
+// pause the camera and all drawing while a menu or tab covers it, so taps stay quick
+st.camOn = true;
+function setCameraActive(on) {
+  if (st.camOn === on) return;
+  st.camOn = on;
+  const tracks = cam.srcObject ? cam.srcObject.getVideoTracks() : [];
+  tracks.forEach(t => t.enabled = on);
+  if (cam.srcObject) on ? cam.play().catch(() => {}) : cam.pause();
+}
 function frame() {
+  if (!st.camOn) { requestAnimationFrame(frame); return; }
   const k = st.mode === 'live' ? 0.22 : 0.3;
   st.heading = (st.heading + wrap(st.tH - st.heading) * k + 360) % 360;
   st.pitch += (st.tP - st.pitch) * k;
-  if (TP.view === 'camera') {
+  {
     if (st.mode === 'demo') { sctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); Scene.draw(sctx, st, peaks); }
     layout();
   }
@@ -430,7 +440,7 @@ $('#cMore').onclick = () => st.locked && TP.openDetail(st.locked);
 $('#cBig').onclick = () => st.locked && TP.openDetail(st.locked);
 // shared with the tabs
 TP.view = 'camera';
-Object.assign(TP, { st, lock, geoAll, dirName, wrap,
+Object.assign(TP, { st, lock, geoAll, dirName, wrap, setCameraActive,
   closeCard: () => { st.locked = null; $('#card').classList.add('hidden'); edgeKey = ''; } });
 TP.onChange(() => { measureSigns(); paintCardState(); edgeKey = ''; });
 resize(); geoAll();

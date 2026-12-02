@@ -3,9 +3,11 @@
 //   cats:   view, water, lake, summit, forest, coast, flowers
 //   diffs:  Easy, Moderate, Hard
 //   steeps: Gentle (under 120 ft/mi), Rolling (120–250 ft/mi), Steep (250+ ft/mi)
-// DRAFT from Kyle's example ("easy hikes, with waterfalls, that are steeper"); confirm with Kyle.
+// Kyle's recipe: views, easy to moderate, steep to rolling, under 6 miles round trip, not too far a drive.
 window.KYLE_PRESET = {
-  cats: ['water'],
-  diffs: ['Easy'],
-  steeps: ['Steep'],
+  cats: ['view'],
+  diffs: ['Easy', 'Moderate'],
+  steeps: ['Rolling', 'Steep'],
+  maxRt: 6,
+  maxDist: 40,   // "not too far of a drive": about an hour
 };
