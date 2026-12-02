@@ -6,7 +6,11 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const { store } = TP;
 const DAY = 864e5;
-store.train = Object.assign({ raceDate: null, division: 'mixed', days: 4, start: null, log: {}, sims: [], timer: null, partner: false, sound: true }, store.train || {});
+store.train = Object.assign({ raceDate: null, division: 'mixed', days: 4, start: null, log: {}, sims: [], timer: null, partner: true, kyleDay: 1, kyleStations: false, sound: true }, store.train || {});
+const KYLE = 'Kyle';
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const kDay = () => DAYS[T.kyleDay];
+const isKyleDay = () => T.partner && new Date().getDay() === T.kyleDay;
 const T = store.train;
 
 // ---------- race facts ----------
@@ -110,14 +114,14 @@ function sessionsFor(w) {
       const strength = { Base: 'Strength: back squat 4 × 6, Romanian deadlift 3 × 8, push press 3 × 8.', Build: 'Strength: front squat 4 × 5, deadlift 3 × 5, pull-ups 3 × as many as you can.',
         Sharpen: 'Strength: 3 × 5 squats, lighter and fast.', 'Race week': 'Skip heavy lifting. 10 min mobility instead.' }[ph];
       if (ph === 'Race week') { out.push({ key: kind, icon: 'station', title: 'Light stations', sub: 'stay sharp', lines: ['2 rounds: 250 m row + 15 wall balls, easy pace.', strength] }); continue; }
-      if (T.partner) {
+      if (T.partner && T.kyleStations) {
         const f2 = Math.min(0.9, frac + 0.15);
-        out.push({ key: kind, icon: 'station', title: `${pair[0].name} + ${pair[1].name}`, sub: `partner rounds · ${rounds} each`, partner: true,
-          lines: ['I go, you go: one of you works while the other catches their breath, then swap. That rest is built in, so push the pace.',
+        out.push({ key: kind, icon: 'station', title: `${pair[0].name} + ${pair[1].name}`, sub: `with ${KYLE} · ${rounds} rounds each`, kyle: true,
+          lines: [`I go, you go: you work while ${KYLE} catches his breath, then swap. That rest is built in, so push the pace.`,
             ...pair.map(s => `${rounds} rounds each: ${amt(s, f2)} ${s.name}${wt(s) ? ` (race weight ${wt(s)})` : ''}.${s.sub ? ' ' + s.sub : ''}`),
             'Rest 90 s after you have both done a round.', strength],
           timer: Array.from({ length: rounds }, (_, i) => [
-            ...pair.flatMap(s => [{ label: `You · ${s.name} · ${amt(s, f2)}`, kind: 'station' }, { label: `Partner · ${s.name} · ${amt(s, f2)}`, kind: 'rest' }]),
+            ...pair.flatMap(s => [{ label: `You · ${s.name} · ${amt(s, f2)}`, kind: 'station' }, { label: `${KYLE} · ${s.name} · ${amt(s, f2)}`, kind: 'rest' }]),
             ...(i < rounds - 1 ? [{ label: 'Rest', kind: 'rest', target: 90 }] : [])]).flat() });
         continue;
       }
@@ -128,23 +132,23 @@ function sessionsFor(w) {
           ...(i < rounds - 1 ? [{ label: 'Rest', kind: 'rest', target: 90 }] : [])]).flat() });
     }
     if (kind === 'combo') {
-      if (ph === 'Race week') { out.push({ key: kind, icon: 'flag', title: 'Race day', sub: fmt(sh.race, { weekday: 'short', month: 'short', day: 'numeric' }), lines: ['This is the summit. Run your own race and enjoy it.', 'Doubles: you run every km together, then split each station however you planned.'], race: true }); continue; }
+      if (ph === 'Race week') { out.push({ key: kind, icon: 'flag', title: 'Race day', sub: fmt(sh.race, { weekday: 'short', month: 'short', day: 'numeric' }), lines: [`This is the summit. You and ${KYLE}, every kilometre together.`, 'Run your own race, split each station the way you practised, and enjoy it.'], race: true, kyle: T.partner }); continue; }
       if (ph === 'Sharpen') {
         const full = w === total - 3;
         out.push({ key: kind, icon: 'flag', title: full ? 'Full race simulation' : 'Half race simulation', sub: full ? '8 runs + 8 stations' : '4 runs + 4 stations',
-          lines: [full ? 'The whole race: 8 × 1 km runs, each followed by a station, in race order.' : 'Half the race: 4 × 1 km runs, each followed by a station.', 'Use the timer and tap Done after every piece, then save it as a race sim.', 'Doubles: practise your station split with your partner if you can.'],
-          timer: simSegments(full ? 'full' : 'half'), sim: full ? 'full' : 'half' });
+          lines: [full ? 'The whole race: 8 × 1 km runs, each followed by a station, in race order.' : 'Half the race: 4 × 1 km runs, each followed by a station.', 'Use the timer and tap Done after every piece, then save it as a race sim.', T.partner ? `Do this one with ${KYLE} on ${kDay()} and practise your station splits.` : 'Practise your station split with your partner if you can.'],
+          timer: simSegments(full ? 'full' : 'half'), sim: full ? 'full' : 'half', kyle: T.partner });
         continue;
       }
       const rounds = ph === 'Base' ? clamp(2 + Math.floor(L / 3), 2, 4) : clamp(3 + Math.floor(L / 3), 3, de ? 3 : 6);
       const st = Array.from({ length: rounds }, (_, i) => STATIONS[(w * 2 + i) % 8]);
       if (T.partner) {
-        out.push({ key: kind, icon: 'flag', title: 'Run + stations together', sub: `${rounds} rounds · race style`, partner: true,
-          lines: [`${rounds} rounds, just like race day: run 1 km side by side, then share the full station between you.`,
+        out.push({ key: kind, icon: 'flag', title: `Run + stations with ${KYLE}`, sub: `${rounds} rounds · race style`, kyle: true,
+          lines: [`${rounds} rounds, just like race day: run 1 km side by side with ${KYLE}, then share the full station between you.`,
             ...st.map((s, i) => `Round ${i + 1}: 1 km run together → ${s.unit === 'reps' ? s.dist + ' reps' : s.dist.toLocaleString() + ' m'} ${s.name}${wt(s) ? ` @ ${wt(s)}` : ''}, swap ${s.swap}`),
-            'Run at the slower partner\'s pace. In Doubles you have to cross every line together.',
+            'Run together at whoever\'s pace is slower that day. In Doubles you have to cross every line together.',
             'Try different swap patterns and keep the one that feels fastest. That becomes your race plan.'],
-          timer: st.flatMap(s => [{ label: 'Run 1 km together', kind: 'run' }, { label: `${s.name} · ${s.unit === 'reps' ? s.dist + ' reps' : s.dist.toLocaleString() + ' m'} shared`, kind: 'station', w: `swap ${s.swap}` }]) });
+          timer: st.flatMap(s => [{ label: `Run 1 km with ${KYLE}`, kind: 'run' }, { label: `${s.name} · ${s.unit === 'reps' ? s.dist + ' reps' : s.dist.toLocaleString() + ' m'} with ${KYLE}`, kind: 'station', w: `swap ${s.swap}` }]) });
         continue;
       }
       out.push({ key: kind, icon: 'flag', title: 'Run + stations', sub: `${rounds} rounds`,
@@ -184,8 +188,25 @@ function render() {
   if (sub === 'timer') { body.innerHTML = timerMenuHTML(); return; }
   if (sub === 'sims') { body.innerHTML = simsHTML(); return; }
   body.innerHTML = sh && !editing ? weekHTML(sh) : setupHTML();
+  surprise();
 }
 TP.renderTrain = render;
+function surprise() {
+  if (store.surprised || TP.touring || T.timer || $('#surprise')) return;
+  const el = document.createElement('div'); el.id = 'surprise';
+  el.innerHTML = `<div class="sp-card">
+      ${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.35}s;--c:${['#c5652d', '#f2b45f', '#2f4a3a'][i % 3]}"></i>`).join('')}
+      <div class="gr">Greetings from Kyle</div>
+      <div class="sp-big">Surprise!</div>
+      <div class="sp-line">I will do HYROX with you!</div>
+      <p>I'm your Doubles partner. ${DAYS[T.kyleDay]}s are our training day. They're already in your plan, and you can change the day in plan settings.</p>
+      <div class="sp-sig">— Kyle ♥</div>
+      <button class="plank right" id="spGo">Let's do this</button>
+    </div>`;
+  $('#app').appendChild(el);
+  el.querySelector('#spGo').onclick = () => { store.surprised = true; TP.save(); el.remove(); TP.show('train'); };
+}
+TP.surprise = surprise;
 TP._train = { shape, level, sessionsFor, weekResult };
 $('#trainTabs').onclick = e => { const b = e.target.closest('[data-sub]'); if (b) { sub = b.dataset.sub; editing = false; render(); $('#v-train').scrollTop = 0; } };
 
@@ -201,6 +222,12 @@ function setupHTML() {
     <div class="chips">${Object.entries(DIVS).map(([k, v]) => `<button class="tagc${T.division === k ? ' on' : ''}" data-div="${k}">${v.name}</button>`).join('')}</div>
     <div class="fl">Training days a week</div>
     <div class="chips">${[3, 4, 5].map(n => `<button class="tagc${T.days === n ? ' on' : ''}" data-days="${n}">${n} days</button>`).join('')}</div>
+    <div class="kset">
+      <button class="tog${T.partner ? ' on' : ''}" id="tPartner"><span class="box"></span><span>Training with ${KYLE}<small>Your race-style run + stations session is done together.</small></span></button>
+      ${T.partner ? `<div class="fl">${KYLE} day</div>
+      <div class="chips">${DAYS.map((d, i) => [d, i]).slice(1).concat([[DAYS[0], 0]]).map(([d, i]) => `<button class="tagc day${T.kyleDay === i ? ' on' : ''}" data-kday="${i}">${d.slice(0, 3)}</button>`).join('')}</div>
+      <button class="tog${T.kyleStations ? ' on' : ''}" id="tKStations"><span class="box"></span><span>Stations day with ${KYLE} too<small>Turns the stations day into "I go, you go" partner rounds.</small></span></button>` : ''}
+    </div>
     <button id="tGo" class="plank right">${T.raceDate ? 'Save changes' : 'Build my plan'}</button>
     ${T.raceDate ? `<button id="tReset" class="link danger">start the plan over</button>` : ''}
     <p class="fine2">Not sure of the date yet? Pick a rough one. You can change it any time.</p>
@@ -239,22 +266,25 @@ function weekHTML(sh) {
   const done = list.filter(s => log[s.key] && log[s.key].done).length;
   const wkStart = new Date(sh.start.getTime() + w * 7 * DAY);
   const EFF = { 1: 'felt easy', 2: 'just right', 3: 'felt hard' };
+  list.sort((a, b) => (b.kyle ? 1 : 0) - (a.kyle ? 1 : 0));
+  const kyleToday = isKyleDay() && list.some(s => s.kyle && !(log[s.key] && log[s.key].done));
   return `${mapSVG(sh)}
     <div class="wkhead">
       <div class="plank">Week ${w + 1} of ${sh.total} · ${ph}${isDeload(w, sh.total) ? ' (easy week)' : ''}</div>
       <div class="wkdates">${fmt(wkStart)} – ${fmt(new Date(wkStart.getTime() + 6 * DAY))} · ${done} of ${list.length} done</div>
       <p class="why">${esc(lv.why)}</p>
+      ${kyleToday ? `<div class="kday">Today's a ${KYLE} day ♥</div>` : ''}
     </div>
     <div class="sessions">${list.map(s => {
       const L = log[s.key];
-      return `<button class="ssign${L && L.done ? ' done' : ''}${s.race ? ' race' : ''}" data-s="${s.key}">
+      return `<button class="ssign${L && L.done ? ' done' : ''}${s.race ? ' race' : ''}${s.kyle ? ' kyle' : ''}" data-s="${s.key}">
+        ${s.kyle && !s.race ? `<span class="ktag">${kDay()}s with ${KYLE}</span>` : ''}
         <svg viewBox="0 0 24 24">${ICON[s.icon]}</svg>
         <span class="st1">${esc(s.title)}</span><span class="st2">${esc(s.sub)}</span>
         ${L && L.done ? `<span class="stamp2">✓ ${EFF[L.effort] || 'done'}</span>` : ''}
       </button>`;
     }).join('')}</div>
-    <button class="tog ptog${T.partner ? ' on' : ''}" id="tPartner"><span class="box"></span><span>Training with my partner<small>Switches the stations and combo days to share-the-work Doubles workouts.</small></span></button>
-    <p class="any">Do them in any order this week.</p>
+    <p class="any">${list.some(s => s.kyle && !s.race) ? `${KYLE} sessions are on ${kDay()}s. Do the rest any day you like.` : 'Do them in any order this week.'}</p>
     <button class="link setlink" id="tEdit">plan settings</button><button class="link setlink" id="tTour">how this app works</button>`;
 }
 
@@ -304,7 +334,9 @@ $('#trainBody').addEventListener('click', e => {
   if (b.dataset.s) return openSession(b.dataset.s);
   if (b.id === 'tEdit') { editing = true; return render(); }
   if (b.id === 'tTour') return TP.startTour();
-  if (b.id === 'tPartner') { T.partner = !T.partner; TP.changed(); return; }
+  if (b.id === 'tPartner') { T.partner = !T.partner; TP.save(); return render(); }
+  if (b.id === 'tKStations') { T.kyleStations = !T.kyleStations; TP.save(); return render(); }
+  if (b.dataset.kday) { T.kyleDay = +b.dataset.kday; TP.save(); return render(); }
   if (b.dataset.div) { T.division = b.dataset.div; TP.save(); return render(); }
   if (b.dataset.days) { T.days = +b.dataset.days; TP.save(); return render(); }
   if (b.id === 'tGo') {

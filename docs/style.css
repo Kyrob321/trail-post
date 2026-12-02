@@ -354,3 +354,26 @@ h3.area em{font-family:var(--type);font-style:normal;font-size:11px;color:rgba(4
 .tback{margin-left:auto}
 .tnext{font-size:14px;padding:11px 30px 10px 16px}
 .ptog{margin:14px 16px 0;width:auto;border-top:1px dashed rgba(42,28,18,.25);padding-top:12px}
+
+/* ---------- Kyle days + the surprise ---------- */
+.kset{width:100%;margin-top:10px;padding-top:6px;border-top:1px dashed rgba(42,28,18,.25)}
+.kset .tog .box{border-color:#c8553d}.kset .tog.on .box{background:#c8553d}
+.tagc.day{min-width:46px;justify-content:center;text-align:center}
+.ssign.kyle{background:#7a2f1c;background-image:repeating-linear-gradient(178deg,rgba(0,0,0,.08) 0 2px,transparent 2px 7px),linear-gradient(#9a3f24,#6a2716);padding-top:20px}
+.ssign.kyle.done{background:var(--green)}
+.ktag{position:absolute;left:52px;top:5px;font-family:var(--type);font-size:10px;letter-spacing:.04em;color:var(--gold);text-transform:none}
+.kday{font-family:var(--slab);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream);background:#c8553d;padding:5px 10px 4px;transform:rotate(-1.5deg)}
+#surprise{position:absolute;inset:0;z-index:70;background:rgba(15,10,6,.72);display:flex;align-items:center;justify-content:center;padding:20px;animation:spfade .4s ease-out}
+.sp-card{position:relative;overflow:hidden;width:100%;max-width:360px;background:#fbf6e8;color:var(--ink);padding:22px 20px 20px;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.6);
+  transform:rotate(-1.5deg);display:flex;flex-direction:column;align-items:flex-start;gap:6px;animation:sppop .6s cubic-bezier(.2,1.5,.4,1)}
+.sp-card::before{content:"";position:absolute;top:-8px;left:50%;width:64px;height:18px;transform:translateX(-50%) rotate(-3deg);background:rgba(240,214,160,.8)}
+.sp-big{font-family:var(--slab);font-weight:800;font-size:min(58px,14vw);line-height:.9;text-transform:uppercase;
+  background:linear-gradient(#f2b45f 0%,#d9733a 38%,#a9472a 52%,#3d5a44 53%,#22382c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.sp-line{font-family:var(--slab);font-weight:700;font-size:22px;line-height:1.15;color:var(--wood)}
+.sp-card p{font-family:var(--type);font-size:14px;line-height:1.5;margin-top:4px}
+.sp-sig{font-family:"Bradley Hand","Segoe Print",cursive;font-size:24px;color:#22427a;align-self:flex-end;margin:2px 6px 6px 0}
+.sp-card .plank{font-size:15px;padding:12px 34px 11px 16px;position:relative;z-index:1}
+.sp-card i{position:absolute;top:-14px;left:var(--x);width:9px;height:9px;background:var(--c);transform:rotate(45deg);animation:spfall 2.6s var(--d) ease-in forwards;opacity:.9;pointer-events:none}
+@keyframes spfall{to{transform:translateY(520px) rotate(400deg);opacity:0}}
+@keyframes sppop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+@keyframes spfade{from{opacity:0}}
