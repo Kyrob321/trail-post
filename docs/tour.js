@@ -11,7 +11,7 @@ const firstVisible = sel => [...document.querySelectorAll(sel)].find(el => { con
 
 const STEPS = [
   { view: 'camera', title: 'Welcome to your Trail Post',
-    text: 'This is a trail finder you hold up to the world. Take a minute to see what everything does. You can replay this tour any time from the <b>?</b> at the top.' },
+    text: 'This is a trail finder you hold up to the world. Take a minute to see what everything does (the camera holds still until you\'re done). You can replay this tour any time from the <b>?</b> at the top.' },
   { view: 'camera', target: () => firstVisible('#signs .sign'), title: 'Every sign is a real trail',
     text: 'Hold your phone up like you\'re taking a photo of the hills. Each wooden sign is a trail, pinned where it really is. The number is how many miles away it is, and the post points down to the spot.' },
   { view: 'camera', target: () => firstVisible('#signs .sign'), title: 'Tap a sign for its postcard',
@@ -43,6 +43,7 @@ const STEPS = [
 let i = 0, el = null;
 function start() {
   i = 0; TP.touring = true;
+  TP.setCameraActive(false);   // freeze the camera so taps stay quick
   if (!el) {
     el = document.createElement('div'); el.id = 'tour';
     el.innerHTML = '<i class="tdim"></i><i class="tdim"></i><i class="tdim"></i><i class="tdim"></i><div class="tspot"></div><div class="tcard"><div class="tstep"></div><h3></h3><p></p><div class="tbtns"><button class="tskip">Skip tour</button><button class="tback">Back</button><button class="tnext plank right">Next</button></div></div>';

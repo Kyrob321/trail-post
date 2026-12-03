@@ -60,6 +60,8 @@ function resize() {
   }
   st.f = (longPx / 2) / Math.tan(st.fovLong / 2 * D2R);
   st.halfFov = Math.atan(st.W / 2 / st.f) * R2D;
+  st.sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0;
+  st.dirty = true;   // redraw once even if paused
 }
 addEventListener('resize', resize);
 cam.addEventListener('loadedmetadata', resize);
@@ -141,7 +143,7 @@ const LANE = 32, GAP = 8;
 function layout() {
   const { W, H } = st;
   const hz = H / 2 + st.f * Math.tan(st.pitch * D2R);           // horizon line on screen
-  const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0) + 128;
+  const top = (st.sat || 0) + 128;
   const uiTop = $('#card').classList.contains('hidden') ? st.H - navH() - 16 : $('#card').getBoundingClientRect().top - 40;
   const base = clamp(hz - 62, top, uiTop - LANE);                // top edge of the lowest lane
   const nL = Math.max(1, Math.floor((base - top) / LANE) + 1);
@@ -372,7 +374,7 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 // ---------- practice mode: drag to look around ----------
 let drag = null;
 $('#app').addEventListener('pointerdown', e => {
-  if (st.mode !== 'demo' || e.target.closest('button,.sign,.edge,.card,.sheet,.more,a')) return;
+  if (st.mode !== 'demo' || TP.touring || e.target.closest('button,.sign,.edge,.card,.sheet,.more,a,#tour,#surprise')) return;
   drag = { x: e.clientX, y: e.clientY, h: st.tH, p: st.tP };
 });
 addEventListener('pointermove', e => {
@@ -381,6 +383,11 @@ addEventListener('pointermove', e => {
   st.tP = clamp(drag.p + (e.clientY - drag.y) / st.f * R2D, -25, 35);
 });
 addEventListener('pointerup', () => drag = null);
+// hold every sign still while a finger is on one, so the tap lands on what she touched
+st.holdUntil = 0;
+addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('.sign,.edge,.more')) st.holdUntil = Infinity; }, true);
+const release = () => { if (st.holdUntil === Infinity) st.holdUntil = performance.now() + 400; };
+addEventListener('pointerup', release, true); addEventListener('pointercancel', release, true);
 addEventListener('keydown', e => {
   if (st.mode !== 'demo') return;
   if (e.key === 'ArrowLeft') st.tH -= 5; if (e.key === 'ArrowRight') st.tH += 5;
@@ -390,21 +397,24 @@ addEventListener('keydown', e => {
 // ---------- main loop ----------
 // pause the camera and all drawing while a menu or tab covers it, so taps stay quick
 st.camOn = true;
+// during the tour the camera freezes on its last picture (tracks stay on so it isn't black)
 function setCameraActive(on) {
+  if (TP.touring) on = false;
   if (st.camOn === on) return;
   st.camOn = on;
   const tracks = cam.srcObject ? cam.srcObject.getVideoTracks() : [];
-  tracks.forEach(t => t.enabled = on);
+  tracks.forEach(t => t.enabled = on || !!TP.touring);
   if (cam.srcObject) on ? cam.play().catch(() => {}) : cam.pause();
 }
 function frame() {
-  if (!st.camOn) { requestAnimationFrame(frame); return; }
+  if (!st.camOn && !st.dirty) { requestAnimationFrame(frame); return; }
+  st.dirty = false;
   const k = st.mode === 'live' ? 0.22 : 0.3;
   st.heading = (st.heading + wrap(st.tH - st.heading) * k + 360) % 360;
   st.pitch += (st.tP - st.pitch) * k;
   {
     if (st.mode === 'demo') { sctx.setTransform(st.dpr, 0, 0, st.dpr, 0, 0); Scene.draw(sctx, st, peaks); }
-    layout();
+    if (performance.now() >= st.holdUntil) layout();
   }
   $('#compass').textContent = `${dirName(st.heading)} · ${String(Math.round(st.heading) % 360).padStart(3, '0')}°`;
   requestAnimationFrame(frame);

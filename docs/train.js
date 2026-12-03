@@ -204,6 +204,7 @@ function surprise() {
       <button class="plank right" id="spGo">Let's do this</button>
     </div>`;
   $('#app').appendChild(el);
+  TP.setCameraActive(false);   // hold the camera still behind the card
   el.querySelector('#spGo').onclick = () => { store.surprised = true; TP.save(); el.remove(); TP.show('train'); };
 }
 TP.surprise = surprise;
