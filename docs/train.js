@@ -7,7 +7,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const { store } = TP;
 const DAY = 864e5;
 store.train = Object.assign({ raceDate: null, division: 'mixed', days: 4, start: null, log: {}, sims: [], timer: null, partner: true, kyleDay: 1, kyleStations: false, sound: true }, store.train || {});
-const KYLE = 'Kyle';
+// Personal touches (Kyle's name, the surprise card) are off for now. Flip to true to bring them back.
+const PERSONAL = false;
+const KYLE = PERSONAL ? 'Kyle' : 'your partner';   // in a sentence
+const KLABEL = PERSONAL ? 'Kyle' : 'Partner';      // at the start of a label
+const KDAYNAME = PERSONAL ? 'Kyle' : 'partner';    // "Today's a … day"
+const KHIS = PERSONAL ? 'his' : 'their';
+TP.PERSONAL = PERSONAL;
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const kDay = () => DAYS[T.kyleDay];
 const isKyleDay = () => T.partner && new Date().getDay() === T.kyleDay;
@@ -117,11 +123,11 @@ function sessionsFor(w) {
       if (T.partner && T.kyleStations) {
         const f2 = Math.min(0.9, frac + 0.15);
         out.push({ key: kind, icon: 'station', title: `${pair[0].name} + ${pair[1].name}`, sub: `with ${KYLE} · ${rounds} rounds each`, kyle: true,
-          lines: [`I go, you go: you work while ${KYLE} catches his breath, then swap. That rest is built in, so push the pace.`,
+          lines: [`I go, you go: you work while ${KYLE} catches ${KHIS} breath, then swap. That rest is built in, so push the pace.`,
             ...pair.map(s => `${rounds} rounds each: ${amt(s, f2)} ${s.name}${wt(s) ? ` (race weight ${wt(s)})` : ''}.${s.sub ? ' ' + s.sub : ''}`),
             'Rest 90 s after you have both done a round.', strength],
           timer: Array.from({ length: rounds }, (_, i) => [
-            ...pair.flatMap(s => [{ label: `You · ${s.name} · ${amt(s, f2)}`, kind: 'station' }, { label: `${KYLE} · ${s.name} · ${amt(s, f2)}`, kind: 'rest' }]),
+            ...pair.flatMap(s => [{ label: `You · ${s.name} · ${amt(s, f2)}`, kind: 'station' }, { label: `${KLABEL} · ${s.name} · ${amt(s, f2)}`, kind: 'rest' }]),
             ...(i < rounds - 1 ? [{ label: 'Rest', kind: 'rest', target: 90 }] : [])]).flat() });
         continue;
       }
@@ -192,7 +198,7 @@ function render() {
 }
 TP.renderTrain = render;
 function surprise() {
-  if (store.surprised || TP.touring || T.timer || $('#surprise')) return;
+  if (!PERSONAL || store.surprised || TP.touring || T.timer || $('#surprise')) return;
   const el = document.createElement('div'); el.id = 'surprise';
   el.innerHTML = `<div class="sp-card">
       ${Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 5) * 0.35}s;--c:${['#c5652d', '#f2b45f', '#2f4a3a'][i % 3]}"></i>`).join('')}
@@ -225,7 +231,7 @@ function setupHTML() {
     <div class="chips">${[3, 4, 5].map(n => `<button class="tagc${T.days === n ? ' on' : ''}" data-days="${n}">${n} days</button>`).join('')}</div>
     <div class="kset">
       <button class="tog${T.partner ? ' on' : ''}" id="tPartner"><span class="box"></span><span>Training with ${KYLE}<small>Your race-style run + stations session is done together.</small></span></button>
-      ${T.partner ? `<div class="fl">${KYLE} day</div>
+      ${T.partner ? `<div class="fl">${KLABEL} day</div>
       <div class="chips">${DAYS.map((d, i) => [d, i]).slice(1).concat([[DAYS[0], 0]]).map(([d, i]) => `<button class="tagc day${T.kyleDay === i ? ' on' : ''}" data-kday="${i}">${d.slice(0, 3)}</button>`).join('')}</div>
       <button class="tog${T.kyleStations ? ' on' : ''}" id="tKStations"><span class="box"></span><span>Stations day with ${KYLE} too<small>Turns the stations day into "I go, you go" partner rounds.</small></span></button>` : ''}
     </div>
@@ -274,7 +280,7 @@ function weekHTML(sh) {
       <div class="plank">Week ${w + 1} of ${sh.total} · ${ph}${isDeload(w, sh.total) ? ' (easy week)' : ''}</div>
       <div class="wkdates">${fmt(wkStart)} – ${fmt(new Date(wkStart.getTime() + 6 * DAY))} · ${done} of ${list.length} done</div>
       <p class="why">${esc(lv.why)}</p>
-      ${kyleToday ? `<div class="kday">Today's a ${KYLE} day ♥</div>` : ''}
+      ${kyleToday ? `<div class="kday">Today's a ${KDAYNAME} day ♥</div>` : ''}
     </div>
     <div class="sessions">${list.map(s => {
       const L = log[s.key];
@@ -285,7 +291,7 @@ function weekHTML(sh) {
         ${L && L.done ? `<span class="stamp2">✓ ${EFF[L.effort] || 'done'}</span>` : ''}
       </button>`;
     }).join('')}</div>
-    <p class="any">${list.some(s => s.kyle && !s.race) ? `${KYLE} sessions are on ${kDay()}s. Do the rest any day you like.` : 'Do them in any order this week.'}</p>
+    <p class="any">${list.some(s => s.kyle && !s.race) ? `${KLABEL} sessions are on ${kDay()}s. Do the rest any day you like.` : 'Do them in any order this week.'}</p>
     <button class="link setlink" id="tEdit">plan settings</button><button class="link setlink" id="tTour">how this app works</button>`;
 }
 
