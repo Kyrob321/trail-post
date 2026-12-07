@@ -288,7 +288,7 @@ function weekHTML(sh) {
         ${s.kyle && !s.race ? `<span class="ktag">${kDay()}s with ${KYLE}</span>` : ''}
         <svg viewBox="0 0 24 24">${ICON[s.icon]}</svg>
         <span class="st1">${esc(s.title)}</span><span class="st2">${esc(s.sub)}</span>
-        ${L && L.done ? `<span class="stamp2">✓ ${EFF[L.effort] || 'done'}</span>` : ''}
+        ${L && L.done ? `<span class="stamp2${justLogged === s.key ? ' slam' : ''}">✓ ${EFF[L.effort] || 'done'}</span>` : ''}
       </button>`;
     }).join('')}</div>
     <p class="any">${list.some(s => s.kyle && !s.race) ? `${KLABEL} sessions are on ${kDay()}s. Do the rest any day you like.` : 'Do them in any order this week.'}</p>
@@ -311,10 +311,15 @@ function openSession(key) {
   $('#sessSheet').dataset.key = key;
   $('#sessSheet').classList.remove('hidden');
 }
+let justLogged = null;
 function logSession(key, effort, extra) {
   const w = shape().now;
   T.log[w] = T.log[w] || {};
   T.log[w][key] = Object.assign({ done: true, effort, date: iso(new Date()) }, extra || {});
+  // stamp the session; two soft bells when it finishes the week
+  const all = sessionsFor(w), allDone = all.every(s => T.log[w][s.key] && T.log[w][s.key].done);
+  TP.feel('stamp', 22); if (allDone) setTimeout(() => TP.sfx('chime'), 260);
+  justLogged = key;
   TP.changed();
 }
 $('#sessSheet').addEventListener('click', e => {

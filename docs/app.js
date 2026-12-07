@@ -111,7 +111,7 @@ const signEl = new Map();
 function makeSign(h) {
   const el = document.createElement('div');
   el.className = 'sign plank';
-  el.onclick = e => { e.stopPropagation(); lock(h); };
+  el.onclick = e => { e.stopPropagation(); TP.feel('knock', 8); lock(h); };
   signsEl.appendChild(el); signEl.set(h.id, el);
   return el;
 }
@@ -233,7 +233,8 @@ function layout() {
     if (v.lane < 0) continue;
     const el = signEl.get(v.h.id); shown.add(v.h.id);
     el.style.transform = `translate(${v.lx}px,${base - v.lane * LANE}px)`;
-    el.classList.add('on'); el.classList.toggle('locked', v.h === st.locked);
+    if (!el.classList.contains('on')) { el.classList.add('on', 'swing'); clearTimeout(el._sw); el._sw = setTimeout(() => el.classList.remove('swing'), 650); }
+    el.classList.toggle('locked', v.h === st.locked);
   }
   for (const [id, el] of signEl) if (!shown.has(id)) el.classList.remove('on');
   // one tag for everything that didn't fit, under the pins it belongs to
@@ -288,7 +289,7 @@ function edges(left, right, hz, uiTop) {
     el.innerHTML = `<span class="nm">${v.h.name}</span><span class="n">${Math.round(v.h.mi)}</span><span class="deg">${turn}°</span>`;
     el.style.top = (bottom - (i + 1) * 36) + 'px';
     if (bottom - (i + 1) * 36 < topY - 36) el.style.opacity = 0;
-    el.onclick = () => lock(v.h);
+    el.onclick = () => { TP.feel('knock', 8); lock(v.h); };
     edgesEl.appendChild(el);
   };
   L.forEach((v, i) => add(v, 'l', i)); R.forEach((v, i) => add(v, 'r', i));
@@ -304,7 +305,9 @@ function lock(h) {
   $('#cAway').textContent = `${h.mi < 10 ? h.mi.toFixed(1) : Math.round(h.mi)} mi ${dirName(h.brg)}`;
   $('#cDir').href = `https://maps.apple.com/?daddr=${h.lat},${h.lon}&q=${encodeURIComponent(h.name)}`;
   paintCardState();
-  $('#card').classList.remove('hidden');
+  const card = $('#card');
+  if (card.classList.contains('hidden')) { TP.sfx('rustle'); card.classList.remove('deal'); void card.offsetWidth; card.classList.add('deal'); }
+  card.classList.remove('hidden');
   edgeKey = '';
 }
 function paintCardState() {
@@ -316,6 +319,9 @@ function paintCardState() {
   $('#cWalk').classList.toggle('on', w); $('#cSome').classList.toggle('on', s);
   $('#cSome').textContent = s ? '★ Someday' : '☆ Someday';
 }
+// the rubber-stamp moment: thump, buzz, and the stamp lands with a little bounce
+function slam(el) { TP.feel('stamp', 22); el.classList.remove('slam'); void el.offsetWidth; el.classList.add('slam'); setTimeout(() => el.classList.remove('slam'), 900); }
+TP.slam = slam;
 function fitBig() {
   const el = $('#cBig'); let fs = 42; el.style.fontSize = fs + 'px';
   const box = el.parentElement;
@@ -325,12 +331,13 @@ $('#cClose').onclick = () => { st.locked = null; $('#card').classList.add('hidde
 $('#cWalk').onclick = () => {
   const h = st.locked; if (!h) return;
   if (store.walked[h.id]) delete store.walked[h.id];
-  else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); }
+  else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); slam($('#cStamp')); }
+  if (!store.walked[h.id]) TP.haptic(8);
   TP.changed(); paintCardState();
 };
 $('#cSome').onclick = () => {
   const h = st.locked; if (!h) return;
-  if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now();
+  if (store.someday[h.id]) { delete store.someday[h.id]; TP.haptic(8); } else { store.someday[h.id] = Date.now(); TP.feel('pin', 10); }
   TP.changed(); paintCardState();
 };
 

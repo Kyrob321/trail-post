@@ -24,7 +24,7 @@ function show(v) {
   if (v === 'picks') renderPicks();
   if (v === 'train' && TP.renderTrain) TP.renderTrain();
 }
-$$('#nav .nb').forEach(b => b.onclick = () => show(b.dataset.v));
+$$('#nav .nb').forEach(b => b.onclick = () => { if (TP.view !== b.dataset.v) TP.haptic(6); show(b.dataset.v); });
 $('#tourBtn').onclick = () => TP.startTour && TP.startTour();
 TP.show = show;
 
@@ -57,6 +57,10 @@ function renderDrawer() {
       ${tog('inSeason', 'Good this time of year', 'skips trails that are usually snowed in')}
       ${tog('noPass', 'No parking pass needed')}
       ${tog('hideWalked', "Hide ones we've walked")}
+    </section>
+    <section><h4>Little touches</h4>
+      <button class="tog${store.sfx ? ' on' : ''}" data-app="sfx"><span class="box"></span><span>Sounds<small>stamps, postcards, signs (they follow your silent switch)</small></span></button>
+      <button class="tog${store.buzz ? ' on' : ''}" data-app="buzz"><span class="box"></span><span>Little buzzes<small>a tap you can feel when you stamp or save a trail</small></span></button>
     </section>`;
   const n = HIKES.filter(h => TP.passes(h)).length;
   $('#fShow').textContent = `Show ${n} trail${n === 1 ? '' : 's'}`;
@@ -70,6 +74,7 @@ $('#drawerBody').addEventListener('click', e => {
     f[g] = f[g].includes(v) ? f[g].filter(x => x !== v) : [...f[g], v];
   } else if (b.dataset.k) f[b.dataset.k] = +b.dataset.val;
   else if (b.dataset.t) f[b.dataset.t] = !f[b.dataset.t];
+  else if (b.dataset.app) { store[b.dataset.app] = !store[b.dataset.app]; if (store[b.dataset.app]) TP.feel(b.dataset.app === 'sfx' ? 'knock' : null, 12); }
   TP.changed();
 });
 
@@ -181,6 +186,7 @@ function openDetail(h) {
       <p class="fine2">Distances and climbs are typical for the usual route. Check trail conditions and closures before you go.</p>
     </div>`;
   TP.setCameraActive(false);
+  if ($('#detail').classList.contains('hidden')) TP.sfx('rustle');
   $('#detail').classList.remove('hidden'); $('#detail').scrollTop = 0;
   // shrink the name until every word fits (measured once it's on screen)
   const big = $('#detail .dbig'); let fs = 40; big.style.fontSize = fs + 'px';
@@ -188,12 +194,15 @@ function openDetail(h) {
   while (fs > 22 && (tooWide() || big.offsetHeight > fs * 3.1)) { fs -= 2; big.style.fontSize = fs + 'px'; }
   $('#dBack').onclick = () => { $('#detail').classList.add('hidden'); TP.setCameraActive(TP.view === 'camera'); };
   $('#dLook').onclick = () => { show('camera'); TP.lock(h); };
-  $('#dSome').onclick = () => { if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now(); TP.changed(); };
+  $('#dSome').onclick = () => { if (store.someday[h.id]) { delete store.someday[h.id]; TP.haptic(8); } else { store.someday[h.id] = Date.now(); TP.feel('pin', 10); } TP.changed(); };
   $('#dWalk').onclick = () => {
     if (store.walked[h.id]) delete store.walked[h.id];
-    else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); }
+    else { store.walked[h.id] = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase(); TP.onHikeWalked && TP.onHikeWalked(h); TP.justStamped = h.id; }
+    if (!store.walked[h.id]) TP.haptic(8);
     TP.changed();
   };
+  // the postmark lands on the postcard right after "Walked it"
+  if (TP.justStamped === h.id) { TP.justStamped = null; TP.slam($('#detail .pmark')); }
 }
 TP.openDetail = openDetail;
 

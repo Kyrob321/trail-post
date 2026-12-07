@@ -6,7 +6,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#2b1d12">
 <title>Anaya's Trail Post</title>
-<link rel="stylesheet" href="style.css?v=20261207e">
+<meta name="apple-mobile-web-app-title" content="Trail Post">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=20261207j">
 </head><body>
 <div id="app">
   <video id="cam" playsinline muted autoplay></video>
@@ -91,23 +95,30 @@
 
   <div id="start">
     <div class="start-in">
-      <div class="plank title big-title">Anaya's<br>Trail Post</div>
-      <p class="tag">Hold me up to the hills.<br>I'll tell you where the trails are.</p>
-      <button id="goLive" class="plank right go">Open the trail post</button>
-      <button id="goDemo" class="link">just look around (no camera)</button>
-      <p class="fine">Uses your camera, compass &amp; location.<br>Nothing leaves your phone.</p>
+      <div class="start-top">
+        <div class="plank title big-title">Anaya's<br>Trail Post</div>
+        <p class="tag">Hold me up to the hills.<br>I'll tell you where the trails are.</p>
+      </div>
+      <div class="start-bot">
+        <button id="goLive" class="plank right go">Open the trail post</button>
+        <button id="goDemo" class="link">just look around (no camera)</button>
+        <p class="fine">Uses your camera, compass &amp; location.<br>Nothing leaves your phone.</p>
+      </div>
     </div>
   </div>
   <div id="toast" class="toast hidden"></div>
 </div>
-<script src="hikes.js?v=20261207e"></script>
-<script src="kyle.js?v=20261207e"></script>
-<script src="common.js?v=20261207e"></script>
-<script src="art.js?v=20261207e"></script>
-<script src="scene.js?v=20261207e"></script>
-<script src="app.js?v=20261207e"></script>
-<script src="views.js?v=20261207e"></script>
-<script src="train.js?v=20261207e"></script>
-<script src="tour.js?v=20261207e"></script>
-<script src="write.js?v=20261207e"></script>
+<script src="hikes.js?v=20261207j"></script>
+<script src="kyle.js?v=20261207j"></script>
+<script src="common.js?v=20261207j"></script>
+<script src="art.js?v=20261207j"></script>
+<script src="feel.js?v=20261207j"></script>
+<script src="scene.js?v=20261207j"></script>
+<script src="app.js?v=20261207j"></script>
+<script src="views.js?v=20261207j"></script>
+<script src="train.js?v=20261207j"></script>
+<script src="tour.js?v=20261207j"></script>
+<script src="write.js?v=20261207j"></script>
+<script src="unwrap.js?v=20261207j"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');</script>
 </body></html>

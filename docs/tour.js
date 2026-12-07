@@ -21,7 +21,7 @@ const STEPS = [
   { view: 'camera', target: () => $('#compass'), title: 'Which way you\'re facing',
     text: 'This shows your direction. If the signs don\'t line up with the real hills, tap here and line up a mountain you can see, like Mt Hood, to fine-tune the compass.' },
   { view: 'filters', target: () => $('#drawer .preset'), title: 'Filters & Kyle\'s favorites',
-    text: 'The <b>Filters</b> button opens this side menu: waterfalls, views, difficulty, distance, drive time and more. One tap on <b>Kyle\'s favorites</b> sets the filters to the kind of hike Kyle loves.' },
+    text: 'The <b>Filters</b> button opens this side menu: waterfalls, views, difficulty, distance, drive time and more. One tap on <b>Kyle\'s favorites</b> sets the filters to the kind of hike Kyle loves. At the very bottom, <b>Little touches</b> turns the sounds and buzzes on or off.' },
   { view: 'picks', target: () => $('#nav [data-v=picks]'), title: 'Kyle\'s Picks',
     text: 'Every trail that matches Kyle\'s recipe, as postcards. Tap <b>Use in the camera</b> to see only these when you look around.' },
   { view: 'trails', target: () => $('#v-trails .tools'), title: 'Every trail, with all the details',
