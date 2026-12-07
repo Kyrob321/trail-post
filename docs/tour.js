@@ -35,7 +35,7 @@ const STEPS = [
   { view: 'train', target: () => $('#trainBody .ssign.kyle') || $('#trainBody #tPartner'), skipIfMissing: true, title: TP.PERSONAL ? 'Kyle days' : 'Partner days',
     text: () => `${TP.PERSONAL ? 'Signs with Kyle\'s name' : 'The red signs'} are the sessions you do with your partner, race style: run side by side, then share each station. They're on ${['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'][store.train.kyleDay]}. Change the day in <b>plan settings</b>.` },
   { view: 'train', target: () => $('#trainTabs'), title: 'Timer, race sims & stamps',
-    text: '<b>Timer</b>: tap the big button after each run or station to record your split. Rests beep 3-2-1. <b>Race sims</b>: your saved practice races, so you can watch your times drop. <b>Stamps</b>: every trail you\'ve walked. A walked trail with a real climb also counts as that week\'s hill hike.' },
+    text: '<b>Timer</b>: tap the big button after each run or station to record your split. Rests beep 3-2-1. <b>Race sims</b>: your saved practice races, so you can watch your times drop. <b>Stamps</b>: your trail passport. Every trail you walk gets its own postmark, and saved “someday” trails get pinned up as postcards. A walked trail with a real climb also counts as that week\'s hill hike.' },
   { view: 'camera', title: 'You\'re all set ♥',
     text: 'Go find a trail. Merry Christmas!' },
 ];

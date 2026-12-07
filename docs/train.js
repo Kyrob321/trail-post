@@ -364,10 +364,10 @@ $('#trainBody').addEventListener('click', e => {
 function timerMenuHTML() {
   const sh = shape(), list = sh ? sessionsFor(sh.now).filter(s => s.timer) : [];
   return `<div class="tmenu">
-    ${list.length ? `<h3 class="area"><span>This week's sessions</span></h3>${list.map(s => `<button class="trow" data-tsess="${s.key}"><i class="bl"></i><span class="tn">${esc(s.title)}</span><span class="tm">${s.timer.length} pieces · tap Done after each</span><span class="ta">›</span></button>`).join('')}` : ''}
+    ${list.length ? `<h3 class="area"><span>This week's sessions</span></h3>${list.map(s => `<button class="trow" data-tsess="${s.key}"><i class="ticon"><svg viewBox="0 0 24 24">${ICON[s.icon]}</svg></i><span class="tn">${esc(s.title)}</span><span class="tm">${s.timer.length} pieces · tap Done after each</span><span class="ta">›</span></button>`).join('')}` : ''}
     <h3 class="area"><span>Race simulations</span></h3>
-    <button class="trow" data-tsim="full"><i class="bl"></i><span class="tn">Full race sim</span><span class="tm">8 × 1 km + all 8 stations</span><span class="ta">›</span></button>
-    <button class="trow" data-tsim="half"><i class="bl"></i><span class="tn">Half race sim</span><span class="tm">4 × 1 km + SkiErg, Sled Push, Row, Wall Balls</span><span class="ta">›</span></button>
+    <button class="trow" data-tsim="full"><i class="ticon"><svg viewBox="0 0 24 24">${ICON.flag}</svg></i><span class="tn">Full race sim</span><span class="tm">8 × 1 km + all 8 stations</span><span class="ta">›</span></button>
+    <button class="trow" data-tsim="half"><i class="ticon"><svg viewBox="0 0 24 24">${ICON.flag}</svg></i><span class="tn">Half race sim</span><span class="tm">4 × 1 km + SkiErg, Sled Push, Row, Wall Balls</span><span class="ta">›</span></button>
     <h3 class="area"><span>Run + stations</span></h3>
     <div class="chips pad">${[2, 3, 4, 6].map(n => `<button class="tagc" data-tcombo="${n}">${n} rounds</button>`).join('')}</div>
     <p class="fine2 pad">The timer keeps your screen awake. Tap the big button as you finish each piece to record your split. Rests count down with three beeps, then a double beep to go.</p>
@@ -481,8 +481,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && T.
 // ---------- race sims ----------
 function simsHTML() {
   if (!T.sims.length) return `<div class="tmenu"><p class="empty">No race sims yet. Run one with the timer and save it. Your splits show up here so you can watch them drop.</p>
-    <button class="trow" data-tsim="half"><i class="bl"></i><span class="tn">Start a half race sim</span><span class="tm">4 × 1 km + 4 stations</span><span class="ta">›</span></button>
-    <button class="trow" data-tsim="full"><i class="bl"></i><span class="tn">Start a full race sim</span><span class="tm">8 × 1 km + 8 stations</span><span class="ta">›</span></button></div>`;
+    <button class="trow" data-tsim="half"><i class="ticon"><svg viewBox="0 0 24 24">${ICON.flag}</svg></i><span class="tn">Start a half race sim</span><span class="tm">4 × 1 km + 4 stations</span><span class="ta">›</span></button>
+    <button class="trow" data-tsim="full"><i class="ticon"><svg viewBox="0 0 24 24">${ICON.flag}</svg></i><span class="tn">Start a full race sim</span><span class="tm">8 × 1 km + 8 stations</span><span class="ta">›</span></button></div>`;
   const best = {};
   T.sims.forEach(s => { if (!best[s.kind] || s.total < best[s.kind].total) best[s.kind] = s; });
   const pace = runPace();
@@ -503,19 +503,57 @@ function simsHTML() {
   return `<div class="tmenu">${html}</div>`;
 }
 
-// ---------- stamps (the hike logbook) ----------
+// ---------- stamps: a trail passport with a slot for every trail ----------
+const INK = ['#2f4a3a', '#7a2f1c', '#22427a', '#5a3a22', '#6b4f2a', '#3d5a6a'];
+const rotOf = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 9) - 4) * 2.2; };
+// a round postmark: the trail's scene in the middle, its name around the ring, the date underneath
+function postmark(h, date) {
+  const ink = INK[h.area % INK.length], cid = 'pm' + h.id.replace(/[^a-z0-9]/gi, '');
+  const art = TP.trailArt(h, { plain: true }).replace('<svg class="tscene"', '<svg x="22" y="22" width="56" height="56"');
+  const name = h.name.replace(/ (via|at|loop|trail)\b.*$/i, '').toUpperCase(), fs = Math.min(8.4, 112 / (name.length * .92));
+  return `<svg viewBox="0 0 100 100" class="pmk"><defs><clipPath id="${cid}c"><circle cx="50" cy="50" r="27"/></clipPath>
+      <path id="${cid}t" d="M50 50 m-38 0 a38 38 0 1 1 76 0"/><path id="${cid}b" d="M50 50 m-40.5 0 a40.5 40.5 0 0 0 81 0"/></defs>
+    <circle cx="50" cy="50" r="47" fill="#fbf7ec"/>
+    <g clip-path="url(#${cid}c)">${art}</g>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="${ink}" stroke-width="1.4"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="${ink}" stroke-width="2.4"/><circle cx="50" cy="50" r="31" fill="none" stroke="${ink}" stroke-width=".8"/>
+    <text fill="${ink}" font-size="${fs}" letter-spacing="1" style="font-family:var(--slab);font-weight:700"><textPath href="#${cid}t" startOffset="50%" text-anchor="middle">${esc(name)}</textPath></text>
+    <text fill="${ink}" font-size="7" letter-spacing="1" style="font-family:var(--slab);font-weight:700"><textPath href="#${cid}b" startOffset="50%" text-anchor="middle">★ ${esc(date || '')} ★</textPath></text>
+  </svg>`;
+}
+// how high all that climbing is, in things she knows
+function climbLike(ft) {
+  if (!ft) return 'Every stamp adds to the climb.';
+  const hood = 11249;
+  if (ft >= hood) return `That's ${(ft / hood).toFixed(1)} × Mt Hood, bottom to top.`;
+  if (ft >= 4000) return `That's ${Math.round(ft / hood * 100)}% of the way up Mt Hood.`;
+  const refs = [[1454, 'the Empire State Building', 'Empire State Buildings'], [1073, 'Council Crest', 'Council Crests'], [620, 'Multnomah Falls', 'Multnomah Falls']];
+  const ref = refs.find(([h]) => ft >= h);
+  if (!ref) return `That's ${Math.round(ft / 620 * 100)}% of the way up Multnomah Falls.`;
+  const x = ft / ref[0];
+  return x < 1.15 ? `That's as high as ${ref[1]}.` : `That's ${x.toFixed(1)} ${ref[2]} stacked up.`;
+}
 function stampsHTML() {
   const H = window.HIKES;
-  const walked = Object.entries(store.walked).map(([id, d]) => ({ h: TP.byId.get(id), d })).filter(x => x.h);
+  const walked = H.filter(h => store.walked[h.id]);
   const someday = Object.keys(store.someday).map(id => TP.byId.get(id)).filter(h => h && !store.walked[h.id]);
-  const miles = walked.reduce((a, x) => a + x.h.rt, 0), feet = walked.reduce((a, x) => a + x.h.gain, 0);
-  const rot = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 9) - 4) * 0.9; };
-  return `<p class="logsum">${walked.length} of ${H.length} trails · ${Math.round(miles)} miles · ${feet.toLocaleString()} ft climbed</p>
-    <h3 class="area"><span>Stamps</span><em>${walked.length}</em></h3>
-    ${walked.length ? `<div class="stampgrid">${walked.map(({ h, d }) => `<button class="lstamp" data-id="${h.id}" style="--r:${rot(h.id)}deg"><span class="sn">${esc(h.name)}</span><span class="sd">${esc(d)}</span></button>`).join('')}</div>`
-      : `<p class="empty">No stamps yet. Tap “Walked it” on a trail's postcard to stamp it here.</p>`}
-    <h3 class="area"><span>Someday</span><em>${someday.length}</em></h3>
-    ${someday.length ? someday.map(h => `<button class="trow" data-id="${h.id}"><i class="bl s"></i><span class="tn">${esc(h.name)}</span><span class="tm">${h.rt} mi · ${h.gain.toLocaleString()} ft</span><span class="ta">${TP.away(h)}<small>mi</small></span></button>`).join('') : `<p class="empty">Tap “Someday” on any trail to save it for later.</p>`}`;
+  const miles = walked.reduce((a, h) => a + h.rt, 0), feet = walked.reduce((a, h) => a + h.gain, 0);
+  let html = `<div class="pp-cover">
+      <div class="pp-t">Trail Passport</div>
+      <div class="pp-nums"><div><b>${walked.length}</b><span>of ${H.length} stamped</span></div><div><b>${miles < 10 ? miles.toFixed(1) : Math.round(miles)}</b><span>miles walked</span></div><div><b>${feet.toLocaleString()}</b><span>feet climbed</span></div></div>
+      <p class="pp-like">${climbLike(feet)}</p>
+    </div>`;
+  if (someday.length) html += `<h3 class="area"><span>Someday</span><em>${someday.length}</em></h3>
+    <div class="pp-some">${someday.map((h, i) => `<button class="pp-pc" data-id="${h.id}" style="--r:${i % 2 ? 1.6 : -1.4}deg"><span class="pp-pic">${TP.trailArt(h, { plain: true })}</span><span class="pp-n">${esc(h.name)}</span></button>`).join('')}</div>`;
+  else html += `<p class="pp-hint">Tap ☆ Someday on any trail and its postcard gets pinned up here.</p>`;
+  AREAS.forEach((a, ai) => {
+    const hs = H.filter(h => h.area === ai); if (!hs.length) return;
+    const n = hs.filter(h => store.walked[h.id]).length;
+    html += `<h3 class="area pp-area"><span>${a}</span><em>${n} of ${hs.length}</em></h3><div class="pp-grid">${hs.map(h => store.walked[h.id]
+      ? `<button class="pp-slot on" data-id="${h.id}" style="--r:${rotOf(h.id)}deg">${postmark(h, store.walked[h.id])}</button>`
+      : `<button class="pp-slot" data-id="${h.id}"><span>${esc(h.name)}</span></button>`).join('')}</div>`;
+  });
+  return html;
 }
 
 if (TP.view === 'train') render();

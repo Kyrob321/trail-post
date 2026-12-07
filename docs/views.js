@@ -87,7 +87,7 @@ $('#search').oninput = e => { query = e.target.value.trim().toLowerCase(); rende
 function row(h) {
   const w = store.walked[h.id], s = store.someday[h.id];
   return `<button class="trow" data-id="${h.id}">
-    <i class="bl${w ? ' w' : s ? ' s' : ''}"></i>
+    <span class="tth" data-art="${h.id}">${w ? '<b class="tw">✓</b>' : s ? '<b class="ts">★</b>' : ''}</span>
     <span class="tn">${esc(h.name)}${TP.isPick(h) ? '<b class="kp">♥</b>' : ''}</span>
     <span class="tm">${mi(h.rt)} mi · ${h.gain.toLocaleString()} ft · ${TP.diff(h)}${h.pass ? ' · pass' : ''}</span>
     <span class="ta">${TP.away(h)}<small>mi ${TP.dirName(h.brg)}</small></span>
@@ -111,7 +111,11 @@ function renderTrails() {
     for (const [a, hs] of groups) html += `<h3 class="area"><span>${AREAS[a]}</span><em>${hs.length}</em></h3>` + hs.map(row).join('');
   }
   $('#trailList').innerHTML = html;
+  lazyArt($('#trailList'));
 }
+// draw list thumbnails only as they scroll into view
+const artIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.insertAdjacentHTML('afterbegin', TP.trailArt(TP.byId.get(t.dataset.art), { plain: true })); delete t.dataset.art; artIO.unobserve(t); } }), { rootMargin: '300px' }) : null;
+function lazyArt(root) { root.querySelectorAll('[data-art]').forEach(t => artIO ? artIO.observe(t) : (t.insertAdjacentHTML('afterbegin', TP.trailArt(TP.byId.get(t.dataset.art), { plain: true })), delete t.dataset.art)); }
 $('#trailList').onclick = e => { const r = e.target.closest('.trow'); if (r) openDetail(TP.byId.get(r.dataset.id)); };
 
 // ---------- Kyle's Picks ----------
@@ -152,6 +156,7 @@ function openDetail(h) {
     </div>
     <div class="dbody">
       <p class="blurb">${esc(h.blurb)}</p>
+      ${TP.noteFor && TP.noteFor(h.id) ? `<div class="kcard"><span class="kh">A note from Kyle</span><p>${esc(TP.noteFor(h.id)).replace(/\n/g, '<br>')}</p><i>— Kyle</i></div>` : ''}
       ${p ? `<div class="knote"><span>♥ One of Kyle's favorites</span>${TP.recipe(TP.KYLE).join(', ').toLowerCase()}: just how he likes them</div>` : ''}
       <div class="head3">
         <div><b>${mi(h.rt)}</b><span>miles round trip</span></div>
