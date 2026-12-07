@@ -25,7 +25,7 @@ const STEPS = [
   { view: 'picks', target: () => $('#nav [data-v=picks]'), title: 'Kyle\'s Picks',
     text: 'Every trail that matches Kyle\'s recipe, as postcards. Tap <b>Use in the camera</b> to see only these when you look around.' },
   { view: 'trails', target: () => $('#v-trails .tools'), title: 'Every trail, with all the details',
-    text: 'Search or sort the full list of trails around Portland. Tap any trail for its stats, steepness, season, passes, directions, and the button that points the camera right at it.' },
+    text: 'Search or sort the full list of trails around Portland. Tap any trail for its own drawn postcard, the shape of the climb, how long it takes, the season and parking, plus the button that points the camera right at it.' },
   { view: 'train', target: () => $('#nav [data-v=train]'), title: 'Train for your HYROX race',
     text: 'Your race training lives here. The plan climbs a mountain week by week, and race day is the summit.' },
   { view: 'train', target: () => $('#trainBody .tsetup #tDate') || $('#trainBody .sessions'), title: 'Your plan',

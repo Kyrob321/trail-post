@@ -5,6 +5,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const { store } = TP;
 const HIKES = window.HIKES, AREAS = window.AREAS;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const AREA_SHORT = ['CLOSE TO HOME', 'COLUMBIA GORGE', 'MT HOOD', 'COAST RANGE', 'SOUTH & VALLEY', 'WASHINGTON'];
 const TAGS = { view: 'Views', water: 'Falls & rivers', lake: 'Lakes', summit: 'Summits', forest: 'Forest', coast: 'Coast', flowers: 'Wildflowers' };
 const rotFor = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h % 9) - 4) * 0.9; };
 const mi = n => (n % 1 ? n.toFixed(1) : String(n));
@@ -144,17 +145,26 @@ function openDetail(h) {
   $('#detail').innerHTML = `
     <button class="back" id="dBack">‹ back</button>
     <div class="dcard" style="--r:${rotFor(h.id) / 3}deg">
+      <div class="dpic">${TP.trailArt(h)}</div>
       <div class="gr">Greetings from</div>
       <div class="big dbig">${esc(h.name)}</div>
-      <div class="stamp${w ? ' walked' : ''}"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M0 20 L11 4 L16 11 L21 6 L30 20Z" fill="currentColor"/></svg><span>${w ? 'WALKED ' + esc(w) : s ? 'SOMEDAY' : 'NOT YET'}</span></div>
+      <div class="pmark${w ? ' walked' : ''}"><span>${w ? 'WALKED<br>' + esc(w) : s ? 'SAVED FOR<br>SOMEDAY' : esc(AREA_SHORT[h.area] || '')}</span></div>
     </div>
     <div class="dbody">
       <p class="blurb">${esc(h.blurb)}</p>
       ${p ? `<div class="knote"><span>♥ One of Kyle's favorites</span>${TP.recipe(TP.KYLE).join(', ').toLowerCase()}: just how he likes them</div>` : ''}
-      <dl class="stats">
-        ${stat('Round trip', mi(h.rt) + ' mi')}${stat('Climb', h.gain.toLocaleString() + ' ft')}${stat('Difficulty', TP.diff(h))}
-        ${stat('From you', `${TP.away(h)} mi ${TP.dirName(h.brg)}`)}${stat('Drive', TP.drive(h))}${stat('Season', TP.season(h))}
-        ${stat('High point', h.elev.toLocaleString() + ' ft')}${stat('Steepness', `${TP.steep(h)}<small> ${TP.ftPerMi(h)} ft/mi</small>`)}${stat('Parking', h.pass ? esc(h.pass) : 'No pass known')}
+      <div class="head3">
+        <div><b>${mi(h.rt)}</b><span>miles round trip</span></div>
+        <div><b>${h.gain.toLocaleString()}</b><span>feet of climb</span></div>
+        <div><b>${TP.trailTime(h)}</b><span>on the trail</span></div>
+      </div>
+      <figure class="profile">${TP.trailProfile(h)}<figcaption>Rough shape of the climb · ${TP.diff(h).toLowerCase()}, ${TP.steep(h).toLowerCase()} (${TP.ftPerMi(h)} ft per mile)</figcaption></figure>
+      <h4 class="gk">Good to know</h4>
+      <dl class="know">
+        ${stat('Getting there', `${TP.drive(h)} drive · ${TP.away(h)} mi ${TP.dirName(h.brg)}`)}
+        ${stat('Best season', TP.season(h))}
+        ${stat('Parking', h.pass ? esc(h.pass) : 'No pass needed that we know of')}
+        ${stat('Highest point', h.elev.toLocaleString() + ' ft')}
       </dl>
       <div class="chips">${h.tags.map(t => `<span class="tagc on static">${TAGS[t]}</span>`).join('')}</div>
       <button id="dLook" class="plank right look">Point me there</button>
@@ -165,10 +175,12 @@ function openDetail(h) {
       </div>
       <p class="fine2">Distances and climbs are typical for the usual route. Check trail conditions and closures before you go.</p>
     </div>`;
-  const big = $('#detail .dbig'); let fs = 46; big.style.fontSize = fs + 'px';
-  while (fs > 22 && big.scrollWidth > big.clientWidth) { fs -= 2; big.style.fontSize = fs + 'px'; }
   TP.setCameraActive(false);
   $('#detail').classList.remove('hidden'); $('#detail').scrollTop = 0;
+  // shrink the name until every word fits (measured once it's on screen)
+  const big = $('#detail .dbig'); let fs = 40; big.style.fontSize = fs + 'px';
+  const tooWide = () => [...big.textContent.split(/\s+/)].some(w => { const m = document.createElement('span'); m.textContent = w; m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit'; big.appendChild(m); const o = m.offsetWidth > big.clientWidth; m.remove(); return o; });
+  while (fs > 22 && (tooWide() || big.offsetHeight > fs * 3.1)) { fs -= 2; big.style.fontSize = fs + 'px'; }
   $('#dBack').onclick = () => { $('#detail').classList.add('hidden'); TP.setCameraActive(TP.view === 'camera'); };
   $('#dLook').onclick = () => { show('camera'); TP.lock(h); };
   $('#dSome').onclick = () => { if (store.someday[h.id]) delete store.someday[h.id]; else store.someday[h.id] = Date.now(); TP.changed(); };

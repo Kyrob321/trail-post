@@ -125,6 +125,8 @@ function measureSigns() {
     const el = signEl.get(h.id) || makeSign(h);
     el.innerHTML = signHTML(h);
     el.classList.toggle('walked', !!store.walked[h.id]);
+    // depth: farther trails get smaller, softer signs
+    el.classList.toggle('mid', h.mi >= 15 && h.mi < 40); el.classList.toggle('far', h.mi >= 40);
     el.style.display = 'block'; h.w = el.offsetWidth; h.sh = el.offsetHeight; el.style.display = '';
   }
 }
@@ -146,7 +148,7 @@ function layout() {
   const top = (st.sat || 0) + 128;
   const uiTop = $('#card').classList.contains('hidden') ? st.H - navH() - 16 : $('#card').getBoundingClientRect().top - 40;
   const base = clamp(hz - 62, top, uiTop - LANE);                // top edge of the lowest lane
-  const nL = Math.max(1, Math.floor((base - top) / LANE) + 1);
+  const nL = Math.min(5, Math.max(1, Math.floor((base - top) / LANE) + 1));   // five rows at most: the rest fold into "+N more"
 
   // 1. everything that passes filters and is in front of the camera
   const vis = [], left = [], right = [];
@@ -309,6 +311,7 @@ function paintCardState() {
   const h = st.locked; if (!h) return;
   const w = !!store.walked[h.id], s = !!store.someday[h.id];
   $('#cStamp').classList.toggle('walked', w);
+  if ($('#cStamp').dataset.id !== h.id) { $('#cStampArt').innerHTML = TP.trailArt(h, { plain: true }); $('#cStamp').dataset.id = h.id; }
   $('#cStampTxt').textContent = w ? `WALKED ${store.walked[h.id]}` : s ? 'SOMEDAY' : 'NOT YET';
   $('#cWalk').classList.toggle('on', w); $('#cSome').classList.toggle('on', s);
   $('#cSome').textContent = s ? '★ Someday' : '☆ Someday';
